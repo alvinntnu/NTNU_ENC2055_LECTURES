@@ -23,7 +23,7 @@
 <meta name="author" content="Alvin Chen (陳正賢）" />
 
 
-<meta name="date" content="2026-11-27" />
+<meta name="date" content="2026-12-02" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -845,9 +845,9 @@ character(0)
 </div>
 <div id="metacharacters" class="section level3 hasAnchor" number="9.3.2">
 <h3><span class="header-section-number">9.3.2</span> Metacharacters<a href="string-manipulation.html#metacharacters" class="anchor-section" aria-label="Anchor link to header"></a></h3>
-<p>To implement the idea of one-to-many mapping, RegEx defines several <em>metacharacters</em>, which are of special use in regular expressions. Their meanings are NOT the same as their <em>literal</em> counterparts.</p>
+<p>To implement one-to-many matching, regular expressions use <em>metacharacters</em>—symbols that carry special grammatical functions rather than representing their <em>literal</em> text values.</p>
 <p><img src="images/regex-special-char.png" alt="" width="263" /><img src="images/regex-char.png" alt="" width="262" /></p>
-<p>In RegEx, <code>.</code> is a special character, referring to any character:</p>
+<p>In regex, <code>.</code> is a special character, referring to any character:</p>
 <div class="sourceCode" id="cb61"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb61-1"><a href="string-manipulation.html#cb61-1" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">&quot;apple&quot;</span>, <span class="st">&quot;banana&quot;</span>, <span class="st">&quot;pear&quot;</span>)</span>
 <span id="cb61-2"><a href="string-manipulation.html#cb61-2" tabindex="-1"></a><span class="fu">str_view</span>(<span class="at">string =</span> x, <span class="at">pattern =</span> <span class="st">&quot;.a.&quot;</span>)</span></code></pre></div>
 <pre class="rout"><code>[2] │ &lt;ban&gt;ana
@@ -886,7 +886,7 @@ apple peel</code></pre>
 </div>
 <div id="anchors" class="section level3 hasAnchor" number="9.3.3">
 <h3><span class="header-section-number">9.3.3</span> Anchors<a href="string-manipulation.html#anchors" class="anchor-section" aria-label="Anchor link to header"></a></h3>
-<p>RegEx defines a few metacharacters, which serve as anchors in pattern matching. These anchoring metacharacters allow us to find a match in a <strong>particular position</strong> of the string (e.g., at the beginning/ending of the string).</p>
+<p>Regex defines a few metacharacters, which serve as anchors in pattern matching. These anchoring metacharacters allow us to find a match in a <strong>particular position</strong> of the string (e.g., at the beginning/ending of the string).</p>
 <p>Most importantly, these anchors are <strong>zero-width</strong>.</p>
 <p><img src="images/regex-anchor.png" alt="" width="50%" /></p>
 <ul>
@@ -912,7 +912,7 @@ apple peel</code></pre>
 [3] │ apple cake</code></pre>
 <div class="warning">
 <p>The anchors are evaluated according to the base unit you are matching (i.e., each string element in the input string vector).</p>
-<p>In our previous examples, the RegEx pattern is applied to find a match in each string element of the vector <code>x</code>. The vector includes words. Therefore, the <code>^</code> indicates a word-initial position; <code>\$</code> indicates a word-final position.</p>
+<p>In our previous examples, the Rege pattern is applied to find a match in each string element of the vector <code>x</code>. The vector includes words. Therefore, the <code>^</code> indicates a word-initial position; <code>\$</code> indicates a word-final position.</p>
 <p>If you have a vector of sentences, the <code>^</code> would indicate a sentence-initial position; <code>\$</code> would indicate a sentence-final position. See below:</p>
 <div class="sourceCode" id="cb75"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb75-1"><a href="string-manipulation.html#cb75-1" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">&quot;apple is good&quot;</span>, <span class="st">&quot;banana is better than apple&quot;</span>, <span class="st">&quot;an apple a day keeps the doctor away&quot;</span>)</span>
 <span id="cb75-2"><a href="string-manipulation.html#cb75-2" tabindex="-1"></a><span class="fu">str_view_all</span>(x, <span class="st">&quot;^a&quot;</span>)</span></code></pre></div>
@@ -935,7 +935,7 @@ apple peel</code></pre>
 </div>
 <div id="character-set" class="section level3 hasAnchor" number="9.3.4">
 <h3><span class="header-section-number">9.3.4</span> Character Set<a href="string-manipulation.html#character-set" class="anchor-section" aria-label="Anchor link to header"></a></h3>
-<p>RegEx also defines a few character sets because in our pattern-matching, the characters included in a set often show similar behaviors. Common predefined character sets include:</p>
+<p>Regex also defines a few character sets because in our pattern-matching, the characters included in a set often show similar behaviors. Common predefined character sets include:</p>
 <ul>
 <li><code>\\d</code>: a one-character pattern that matches any <strong>digit</strong></li>
 <li><code>\\s</code>: a one-character pattern that matches any <strong>whitespace</strong> (e.g. space, tab, newline)</li>
@@ -950,35 +950,43 @@ apple peel</code></pre>
 [3] │ banana&lt;1&gt;</code></pre>
 <p>In pattern-matching, very often you will have cases where one base unit may have <em>more than one</em> match. In the previous example, we can see that in the second string <code>apple123</code>, there are three matches of the pattern.</p>
 <div class="try">
+<p>Now take a look at the following output and compare it with the previous one.</p>
+<div class="sourceCode" id="cb85"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb85-1"><a href="string-manipulation.html#cb85-1" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">&quot;apple&quot;</span>, <span class="st">&quot;apple123&quot;</span>, <span class="st">&quot;banana1&quot;</span>)</span>
+<span id="cb85-2"><a href="string-manipulation.html#cb85-2" tabindex="-1"></a><span class="fu">str_view_all</span>(<span class="at">string =</span> x, <span class="at">pattern =</span> <span class="st">&quot;</span><span class="sc">\\</span><span class="st">d</span><span class="sc">\\</span><span class="st">d&quot;</span>)</span></code></pre></div>
+<pre class="rout"><code>[1] │ apple
+[2] │ apple&lt;12&gt;3
+[3] │ banana1</code></pre>
+</div>
+<div class="try">
 <p>Please compare the two metacharacters, <code>\\w</code> and <code>.</code>, and examine their differences in their matches. In particular, which characters are not included in the character set defined by <code>\\w</code>?</p>
-<div class="sourceCode" id="cb85"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb85-1"><a href="string-manipulation.html#cb85-1" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">&quot;aeiouAEIOU1234_     .</span><span class="sc">\\</span><span class="st">$%-*()你我他&quot;</span>)</span>
-<span id="cb85-2"><a href="string-manipulation.html#cb85-2" tabindex="-1"></a><span class="fu">str_view</span>(<span class="at">string =</span> x, <span class="at">pattern =</span> <span class="st">&quot;</span><span class="sc">\\</span><span class="st">w&quot;</span>, <span class="at">html =</span> T)</span></code></pre></div>
+<div class="sourceCode" id="cb87"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb87-1"><a href="string-manipulation.html#cb87-1" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">&quot;aeiouAEIOU1234_     .</span><span class="sc">\\</span><span class="st">$%-*()你我他&quot;</span>)</span>
+<span id="cb87-2"><a href="string-manipulation.html#cb87-2" tabindex="-1"></a><span class="fu">str_view</span>(<span class="at">string =</span> x, <span class="at">pattern =</span> <span class="st">&quot;</span><span class="sc">\\</span><span class="st">w&quot;</span>, <span class="at">html =</span> T)</span></code></pre></div>
 <div class="str_view html-widget html-fill-item" id="htmlwidget-875a517cd178256b69d9" style="width:960px;height:100%;"></div>
 <script type="application/json" data-for="htmlwidget-875a517cd178256b69d9">{"x":{"html":"<ul>\n  <li><pre><span class='match'>a<\/span><span class='match'>e<\/span><span class='match'>i<\/span><span class='match'>o<\/span><span class='match'>u<\/span><span class='match'>A<\/span><span class='match'>E<\/span><span class='match'>I<\/span><span class='match'>O<\/span><span class='match'>U<\/span><span class='match'>1<\/span><span class='match'>2<\/span><span class='match'>3<\/span><span class='match'>4<\/span><span class='match'>_<\/span>     .\\$%-*()<span class='match'>你<\/span><span class='match'>我<\/span><span class='match'>他<\/span><\/pre><\/li>\n<\/ul>"},"evals":[],"jsHooks":[]}</script>
-<div class="sourceCode" id="cb86"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb86-1"><a href="string-manipulation.html#cb86-1" tabindex="-1"></a><span class="co"># compare</span></span>
-<span id="cb86-2"><a href="string-manipulation.html#cb86-2" tabindex="-1"></a><span class="fu">str_view</span>(<span class="at">string =</span> x, <span class="at">pattern =</span> <span class="st">&quot;.&quot;</span>, <span class="at">html =</span> T)</span></code></pre></div>
+<div class="sourceCode" id="cb88"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb88-1"><a href="string-manipulation.html#cb88-1" tabindex="-1"></a><span class="co"># compare</span></span>
+<span id="cb88-2"><a href="string-manipulation.html#cb88-2" tabindex="-1"></a><span class="fu">str_view</span>(<span class="at">string =</span> x, <span class="at">pattern =</span> <span class="st">&quot;.&quot;</span>, <span class="at">html =</span> T)</span></code></pre></div>
 <div class="str_view html-widget html-fill-item" id="htmlwidget-e6af0cb7c39738477e79" style="width:960px;height:100%;"></div>
 <script type="application/json" data-for="htmlwidget-e6af0cb7c39738477e79">{"x":{"html":"<ul>\n  <li><pre><span class='match'>a<\/span><span class='match'>e<\/span><span class='match'>i<\/span><span class='match'>o<\/span><span class='match'>u<\/span><span class='match'>A<\/span><span class='match'>E<\/span><span class='match'>I<\/span><span class='match'>O<\/span><span class='match'>U<\/span><span class='match'>1<\/span><span class='match'>2<\/span><span class='match'>3<\/span><span class='match'>4<\/span><span class='match'>_<\/span><span class='match'> <\/span><span class='match'> <\/span><span class='match'> <\/span><span class='match'> <\/span><span class='match'> <\/span><span class='match'>.<\/span><span class='match'>\\<\/span><span class='match'>$<\/span><span class='match'>%<\/span><span class='match'>-<\/span><span class='match'>*<\/span><span class='match'>(<\/span><span class='match'>)<\/span><span class='match'>你<\/span><span class='match'>我<\/span><span class='match'>他<\/span><\/pre><\/li>\n<\/ul>"},"evals":[],"jsHooks":[]}</script>
 </div>
 <p>So with these predefined character classes, we can easily identify punctuation, digits, or case-sensitive letters in text:</p>
-<div class="sourceCode" id="cb87"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb87-1"><a href="string-manipulation.html#cb87-1" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">&quot;aeiouAEIOU1234_ .</span><span class="sc">\\</span><span class="st">$%-*()你我他&quot;</span>)</span>
-<span id="cb87-2"><a href="string-manipulation.html#cb87-2" tabindex="-1"></a></span>
-<span id="cb87-3"><a href="string-manipulation.html#cb87-3" tabindex="-1"></a><span class="fu">str_view</span>(x, <span class="st">&quot;[[:punct:]]&quot;</span>, <span class="at">html =</span> T)</span></code></pre></div>
+<div class="sourceCode" id="cb89"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb89-1"><a href="string-manipulation.html#cb89-1" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">&quot;aeiouAEIOU1234_ .</span><span class="sc">\\</span><span class="st">$%-*()你我他&quot;</span>)</span>
+<span id="cb89-2"><a href="string-manipulation.html#cb89-2" tabindex="-1"></a></span>
+<span id="cb89-3"><a href="string-manipulation.html#cb89-3" tabindex="-1"></a><span class="fu">str_view</span>(x, <span class="st">&quot;[[:punct:]]&quot;</span>, <span class="at">html =</span> T)</span></code></pre></div>
 <div class="str_view html-widget html-fill-item" id="htmlwidget-aaadfc661deba4fc7821" style="width:960px;height:100%;"></div>
 <script type="application/json" data-for="htmlwidget-aaadfc661deba4fc7821">{"x":{"html":"<ul>\n  <li><pre>aeiouAEIOU1234<span class='match'>_<\/span> <span class='match'>.<\/span><span class='match'>\\<\/span>$<span class='match'>%<\/span><span class='match'>-<\/span><span class='match'>*<\/span><span class='match'>(<\/span><span class='match'>)<\/span>你我他<\/pre><\/li>\n<\/ul>"},"evals":[],"jsHooks":[]}</script>
-<div class="sourceCode" id="cb88"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb88-1"><a href="string-manipulation.html#cb88-1" tabindex="-1"></a><span class="fu">str_view</span>(x, <span class="st">&quot;[[:digit:]]&quot;</span>, <span class="at">html =</span> T)</span></code></pre></div>
+<div class="sourceCode" id="cb90"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb90-1"><a href="string-manipulation.html#cb90-1" tabindex="-1"></a><span class="fu">str_view</span>(x, <span class="st">&quot;[[:digit:]]&quot;</span>, <span class="at">html =</span> T)</span></code></pre></div>
 <div class="str_view html-widget html-fill-item" id="htmlwidget-a6cd46991f5393bf1253" style="width:960px;height:100%;"></div>
 <script type="application/json" data-for="htmlwidget-a6cd46991f5393bf1253">{"x":{"html":"<ul>\n  <li><pre>aeiouAEIOU<span class='match'>1<\/span><span class='match'>2<\/span><span class='match'>3<\/span><span class='match'>4<\/span>_ .\\$%-*()你我他<\/pre><\/li>\n<\/ul>"},"evals":[],"jsHooks":[]}</script>
-<div class="sourceCode" id="cb89"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb89-1"><a href="string-manipulation.html#cb89-1" tabindex="-1"></a><span class="fu">str_view</span>(x, <span class="st">&quot;[[:upper:]]&quot;</span>, <span class="at">html =</span> T)</span></code></pre></div>
+<div class="sourceCode" id="cb91"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb91-1"><a href="string-manipulation.html#cb91-1" tabindex="-1"></a><span class="fu">str_view</span>(x, <span class="st">&quot;[[:upper:]]&quot;</span>, <span class="at">html =</span> T)</span></code></pre></div>
 <div class="str_view html-widget html-fill-item" id="htmlwidget-038ccc6f5aa4d6fb2fee" style="width:960px;height:100%;"></div>
 <script type="application/json" data-for="htmlwidget-038ccc6f5aa4d6fb2fee">{"x":{"html":"<ul>\n  <li><pre>aeiou<span class='match'>A<\/span><span class='match'>E<\/span><span class='match'>I<\/span><span class='match'>O<\/span><span class='match'>U<\/span>1234_ .\\$%-*()你我他<\/pre><\/li>\n<\/ul>"},"evals":[],"jsHooks":[]}</script>
-<div class="sourceCode" id="cb90"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb90-1"><a href="string-manipulation.html#cb90-1" tabindex="-1"></a><span class="fu">str_view</span>(x, <span class="st">&quot;[[:lower:]]&quot;</span>, <span class="at">html =</span> T)</span></code></pre></div>
+<div class="sourceCode" id="cb92"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb92-1"><a href="string-manipulation.html#cb92-1" tabindex="-1"></a><span class="fu">str_view</span>(x, <span class="st">&quot;[[:lower:]]&quot;</span>, <span class="at">html =</span> T)</span></code></pre></div>
 <div class="str_view html-widget html-fill-item" id="htmlwidget-f5461a4c53da6784d291" style="width:960px;height:100%;"></div>
 <script type="application/json" data-for="htmlwidget-f5461a4c53da6784d291">{"x":{"html":"<ul>\n  <li><pre><span class='match'>a<\/span><span class='match'>e<\/span><span class='match'>i<\/span><span class='match'>o<\/span><span class='match'>u<\/span>AEIOU1234_ .\\$%-*()你我他<\/pre><\/li>\n<\/ul>"},"evals":[],"jsHooks":[]}</script>
 </div>
 <div id="alternatives" class="section level3 hasAnchor" number="9.3.5">
 <h3><span class="header-section-number">9.3.5</span> Alternatives<a href="string-manipulation.html#alternatives" class="anchor-section" aria-label="Anchor link to header"></a></h3>
-<p>Section <a href="string-manipulation.html#character-set">9.3.4</a> describes a few predefined character sets in RegEx. We can also define our own character set using square brackets <code>[]</code>.</p>
+<p>Section <a href="string-manipulation.html#character-set">9.3.4</a> describes a few predefined character sets in Regex. We can also define our own character set using square brackets <code>[]</code>.</p>
 <p>When we want to match a character from a custom set, we place the desired characters or ranges inside <code>[]</code>. For example:</p>
 <ul>
 <li><code>[abc]</code>: This defines a <strong>one-character pattern</strong> that matches either <code>a</code>, <code>b</code>, or <code>c</code> (an <strong>inclusive</strong> set).</li>
@@ -989,35 +997,32 @@ apple peel</code></pre>
 <ul>
 <li><code>[^abc]</code>: This defines a <strong>one-character pattern</strong> that matches any character except <code>a</code>, <code>b</code>, or <code>c</code>.</li>
 </ul>
-<div class="sourceCode" id="cb91"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb91-1"><a href="string-manipulation.html#cb91-1" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">&quot;grey area&quot;</span>, <span class="st">&quot;gray area&quot;</span>)</span>
-<span id="cb91-2"><a href="string-manipulation.html#cb91-2" tabindex="-1"></a><span class="fu">str_view</span>(<span class="at">string =</span> x, <span class="at">pattern =</span> <span class="st">&quot;gr[ea]y&quot;</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb93"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb93-1"><a href="string-manipulation.html#cb93-1" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">&quot;grey area&quot;</span>, <span class="st">&quot;gray area&quot;</span>)</span>
+<span id="cb93-2"><a href="string-manipulation.html#cb93-2" tabindex="-1"></a><span class="fu">str_view</span>(<span class="at">string =</span> x, <span class="at">pattern =</span> <span class="st">&quot;gr[ea]y&quot;</span>)</span></code></pre></div>
 <pre class="rout"><code>[1] │ &lt;grey&gt; area
 [2] │ &lt;gray&gt; area</code></pre>
 <div class="info">
 <p>If you know very well which characters you are to match/find, use <strong>inclusive</strong> character sets, i.e., <code>[...]</code>. If you know very well which characters you do NOT like to match/find, use <strong>exclusive</strong> character sets, i.e., <code>[^...]</code>.</p>
 <p>For example, what if we would like to find all <strong>non-vowel</strong> letters in the words? Instead of coming up with an inclusive character set <code>[...]</code>, which includes all possible consonant letters, it would be more efficient if you create an exclusive character set, <code>[^aeiou]</code>, which suggests that you need any characters that do not belong to vowels.</p>
-<div class="sourceCode" id="cb93"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb93-1"><a href="string-manipulation.html#cb93-1" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">&quot;grey area&quot;</span>, <span class="st">&quot;gray area&quot;</span>)</span>
-<span id="cb93-2"><a href="string-manipulation.html#cb93-2" tabindex="-1"></a><span class="fu">str_view</span>(<span class="at">string =</span> x, <span class="at">pattern =</span> <span class="st">&quot;[^aeiou]&quot;</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb95"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb95-1"><a href="string-manipulation.html#cb95-1" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">&quot;grey area&quot;</span>, <span class="st">&quot;gray area&quot;</span>)</span>
+<span id="cb95-2"><a href="string-manipulation.html#cb95-2" tabindex="-1"></a><span class="fu">str_view</span>(<span class="at">string =</span> x, <span class="at">pattern =</span> <span class="st">&quot;[^aeiou]&quot;</span>)</span></code></pre></div>
 <pre class="rout"><code>[1] │ &lt;g&gt;&lt;r&gt;e&lt;y&gt;&lt; &gt;a&lt;r&gt;ea
 [2] │ &lt;g&gt;&lt;r&gt;a&lt;y&gt;&lt; &gt;a&lt;r&gt;ea</code></pre>
 </div>
 <div class="try">
 <p>In <strong>regular expressions</strong>, a specific character class to match Chinese characters can be created using the Unicode ranges for Chinese scripts. The general range for Chinese characters (including Simplified and Traditional Chinese) is:</p>
 <ul>
-<li><strong><code>\u4E00-\u9FFF</code></strong>: This range covers most common Chinese characters.</li>
-<li><strong><code>\u3400-\u4DBF</code></strong>: This range includes additional characters used in Chinese, mostly historical or rare characters (<a href="https://en.wikipedia.org/wiki/CJK_Unified_Ideographs_Extension_A">Extension A</a>).</li>
-<li><strong><code>\u20000-\u2A6DF</code></strong>: Covers the supplementary characters used in Chinese (<a href="https://en.wikipedia.org/wiki/CJK_Unified_Ideographs_Extension_B">Extension B</a>).</li>
+<li><strong><code>\u4E00-\u9FFF</code></strong>: Covers the primary block of common Simplified and Traditional Chinese characters.</li>
+<li><strong><code>\u3400-\u4DBF</code></strong>: Covers additional rare or historical characters (<a href="https://en.wikipedia.org/wiki/CJK_Unified_Ideographs_Extension_A">Extension A</a>).</li>
+<li><strong><code>\u20000-\u2A6DF</code></strong>: Covers supplementary historical and variant characters (<a href="https://en.wikipedia.org/wiki/CJK_Unified_Ideographs_Extension_B">Extension B</a>).(Note: Because these code points exceed four hexadecimal digits, R and Python require an uppercase <code>\U</code> padded to eight digits.)</li>
 </ul>
-<div class="sourceCode" id="cb95"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb95-1"><a href="string-manipulation.html#cb95-1" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">&quot;aeiouAEIOU1234_ .</span><span class="sc">\\</span><span class="st">$%-*()你我他㐫㓉𠋥𠊚&quot;</span>)</span>
-<span id="cb95-2"><a href="string-manipulation.html#cb95-2" tabindex="-1"></a><span class="fu">str_view</span>(x, <span class="st">&quot;[一-\u9fff]&quot;</span>, <span class="at">html =</span> T)</span></code></pre></div>
-<div class="str_view html-widget html-fill-item" id="htmlwidget-54fbb639d70c9fa757c8" style="width:960px;height:100%;"></div>
-<script type="application/json" data-for="htmlwidget-54fbb639d70c9fa757c8">{"x":{"html":"<ul>\n  <li><pre>aeiouAEIOU1234_ .\\$%-*()<span class='match'>你<\/span><span class='match'>我<\/span><span class='match'>他<\/span>㐫㓉𠋥𠊚<\/pre><\/li>\n<\/ul>"},"evals":[],"jsHooks":[]}</script>
-<div class="sourceCode" id="cb96"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb96-1"><a href="string-manipulation.html#cb96-1" tabindex="-1"></a><span class="fu">str_view</span>(x, <span class="st">&quot;[㐀-䶿]&quot;</span>, <span class="at">html =</span> T)</span></code></pre></div>
-<div class="str_view html-widget html-fill-item" id="htmlwidget-b3b7b426e91b27bafc0e" style="width:960px;height:100%;"></div>
-<script type="application/json" data-for="htmlwidget-b3b7b426e91b27bafc0e">{"x":{"html":"<ul>\n  <li><pre>aeiouAEIOU1234_ .\\$%-*()你我他<span class='match'>㐫<\/span><span class='match'>㓉<\/span>𠋥𠊚<\/pre><\/li>\n<\/ul>"},"evals":[],"jsHooks":[]}</script>
-<div class="sourceCode" id="cb97"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb97-1"><a href="string-manipulation.html#cb97-1" tabindex="-1"></a><span class="fu">str_view</span>(x, <span class="st">&quot;[ 0-⩭F]&quot;</span>, <span class="at">html =</span> T)</span></code></pre></div>
-<div class="str_view html-widget html-fill-item" id="htmlwidget-67860dcf49c18b29a7fd" style="width:960px;height:100%;"></div>
-<script type="application/json" data-for="htmlwidget-67860dcf49c18b29a7fd">{"x":{"html":"<ul>\n  <li><pre><span class='match'>a<\/span><span class='match'>e<\/span><span class='match'>i<\/span><span class='match'>o<\/span><span class='match'>u<\/span><span class='match'>A<\/span><span class='match'>E<\/span><span class='match'>I<\/span><span class='match'>O<\/span><span class='match'>U<\/span><span class='match'>1<\/span><span class='match'>2<\/span><span class='match'>3<\/span><span class='match'>4<\/span><span class='match'>_<\/span> .<span class='match'>\\<\/span>$%-*()你我他㐫㓉𠋥𠊚<\/pre><\/li>\n<\/ul>"},"evals":[],"jsHooks":[]}</script>
+<div class="sourceCode" id="cb97"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb97-1"><a href="string-manipulation.html#cb97-1" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">&quot;aeiouAEIOU1234_ .</span><span class="sc">\\</span><span class="st">$%-*()你我他㐫㓉𠋥𠊚&quot;</span>)</span>
+<span id="cb97-2"><a href="string-manipulation.html#cb97-2" tabindex="-1"></a><span class="fu">str_view</span>(x, <span class="st">&quot;[一-\u9fff]&quot;</span>)</span></code></pre></div>
+<pre class="rout"><code>[1] │ aeiouAEIOU1234_ .\$%-*()&lt;你&gt;&lt;我&gt;&lt;他&gt;㐫㓉𠋥𠊚</code></pre>
+<div class="sourceCode" id="cb99"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb99-1"><a href="string-manipulation.html#cb99-1" tabindex="-1"></a><span class="fu">str_view</span>(x, <span class="st">&quot;[㐀-䶿]&quot;</span>)</span></code></pre></div>
+<pre class="rout"><code>[1] │ aeiouAEIOU1234_ .\$%-*()你我他&lt;㐫&gt;&lt;㓉&gt;𠋥𠊚</code></pre>
+<div class="sourceCode" id="cb101"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb101-1"><a href="string-manipulation.html#cb101-1" tabindex="-1"></a><span class="fu">str_view</span>(x, <span class="st">&quot;[𠀀-\U{02a6df}]&quot;</span>)</span></code></pre></div>
+<pre class="rout"><code>[1] │ aeiouAEIOU1234_ .\$%-*()你我他㐫㓉&lt;𠋥&gt;&lt;𠊚&gt;</code></pre>
 </div>
 </div>
 <div id="quantifiers" class="section level3 hasAnchor" number="9.3.6">
@@ -1031,10 +1036,10 @@ apple peel</code></pre>
 <li><code>+</code>: 1 or more occurrences of the preceding character</li>
 <li><code>*</code>: 0 or more occurrences of the preceding character</li>
 </ul>
-<div class="sourceCode" id="cb98"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb98-1"><a href="string-manipulation.html#cb98-1" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="st">&quot;Roman numerals: MDCCCLXXXVIII&quot;</span></span>
-<span id="cb98-2"><a href="string-manipulation.html#cb98-2" tabindex="-1"></a><span class="fu">str_view</span>(x, <span class="st">&quot;CC?&quot;</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb103"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb103-1"><a href="string-manipulation.html#cb103-1" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="st">&quot;Roman numerals: MDCCCLXXXVIII&quot;</span></span>
+<span id="cb103-2"><a href="string-manipulation.html#cb103-2" tabindex="-1"></a><span class="fu">str_view</span>(x, <span class="st">&quot;CC?&quot;</span>)</span></code></pre></div>
 <pre class="rout"><code>[1] │ Roman numerals: MD&lt;CC&gt;&lt;C&gt;LXXXVIII</code></pre>
-<div class="sourceCode" id="cb100"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb100-1"><a href="string-manipulation.html#cb100-1" tabindex="-1"></a><span class="fu">str_view</span>(x, <span class="st">&quot;X+&quot;</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb105"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb105-1"><a href="string-manipulation.html#cb105-1" tabindex="-1"></a><span class="fu">str_view</span>(x, <span class="st">&quot;X+&quot;</span>)</span></code></pre></div>
 <pre class="rout"><code>[1] │ Roman numerals: MDCCCL&lt;XXX&gt;VIII</code></pre>
 <div class="info">
 <p>The meanings of the above regular expressions are as follows:</p>
@@ -1050,58 +1055,60 @@ apple peel</code></pre>
 <li><code>{,m}</code>: at most <em>m</em> occurrences of the preceding character</li>
 <li><code>{n,m}</code>: between <em>n</em> and <em>m</em> occurrences of the preceding character</li>
 </ul>
-<div class="sourceCode" id="cb102"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb102-1"><a href="string-manipulation.html#cb102-1" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="st">&quot;Roman numerals: MDCCCLXXXVIII&quot;</span></span>
-<span id="cb102-2"><a href="string-manipulation.html#cb102-2" tabindex="-1"></a><span class="fu">str_view</span>(x, <span class="st">&quot;C{2}&quot;</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb107"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb107-1"><a href="string-manipulation.html#cb107-1" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="st">&quot;Roman numerals: MDCCCLXXXVIII&quot;</span></span>
+<span id="cb107-2"><a href="string-manipulation.html#cb107-2" tabindex="-1"></a><span class="fu">str_view</span>(x, <span class="st">&quot;C{2}&quot;</span>)</span></code></pre></div>
 <pre class="rout"><code>[1] │ Roman numerals: MD&lt;CC&gt;CLXXXVIII</code></pre>
-<div class="sourceCode" id="cb104"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb104-1"><a href="string-manipulation.html#cb104-1" tabindex="-1"></a><span class="fu">str_view</span>(x, <span class="st">&quot;C{2,}&quot;</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb109"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb109-1"><a href="string-manipulation.html#cb109-1" tabindex="-1"></a><span class="fu">str_view</span>(x, <span class="st">&quot;C{2,}&quot;</span>)</span></code></pre></div>
 <pre class="rout"><code>[1] │ Roman numerals: MD&lt;CCC&gt;LXXXVIII</code></pre>
-<div class="sourceCode" id="cb106"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb106-1"><a href="string-manipulation.html#cb106-1" tabindex="-1"></a><span class="fu">str_view</span>(x, <span class="st">&quot;C{2,3}&quot;</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb111"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb111-1"><a href="string-manipulation.html#cb111-1" tabindex="-1"></a><span class="fu">str_view</span>(x, <span class="st">&quot;C{2,3}&quot;</span>)</span></code></pre></div>
 <pre class="rout"><code>[1] │ Roman numerals: MD&lt;CCC&gt;LXXXVIII</code></pre>
 <div class="warning">
 <p>When we use the quantifiers, be very careful about the <strong>scope</strong> of the quantifier.</p>
 <p>By default, all quantifiers take their character that <strong>directly precedes</strong> them as the base unit to be quantified.</p>
 <p>If the quantifier should apply to more than just the preceding character (e.g., a group of characters or an expression), you must use parentheses to group the elements you want to quantify. This way, the quantifier applies to the entire group rather than just the character immediately before it.</p>
-<div class="sourceCode" id="cb108"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb108-1"><a href="string-manipulation.html#cb108-1" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="st">&quot;aaabbbababcdf&quot;</span></span>
-<span id="cb108-2"><a href="string-manipulation.html#cb108-2" tabindex="-1"></a></span>
-<span id="cb108-3"><a href="string-manipulation.html#cb108-3" tabindex="-1"></a><span class="fu">str_view</span>(x, <span class="st">&quot;ab{2,}&quot;</span>)  <span class="co"># the scope of the quantifier is `b`</span></span></code></pre></div>
+<div class="sourceCode" id="cb113"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb113-1"><a href="string-manipulation.html#cb113-1" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="st">&quot;aaabbbababcdf&quot;</span></span>
+<span id="cb113-2"><a href="string-manipulation.html#cb113-2" tabindex="-1"></a></span>
+<span id="cb113-3"><a href="string-manipulation.html#cb113-3" tabindex="-1"></a><span class="fu">str_view</span>(x, <span class="st">&quot;ab{2,}&quot;</span>)  <span class="co"># the scope of the quantifier is `b`</span></span></code></pre></div>
 <pre class="rout"><code>[1] │ aa&lt;abbb&gt;ababcdf</code></pre>
-<div class="sourceCode" id="cb110"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb110-1"><a href="string-manipulation.html#cb110-1" tabindex="-1"></a><span class="fu">str_view</span>(x, <span class="st">&quot;(ab){2,}&quot;</span>)  <span class="co"># the scope of the quantifier is `ab`</span></span></code></pre></div>
+<div class="sourceCode" id="cb115"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb115-1"><a href="string-manipulation.html#cb115-1" tabindex="-1"></a><span class="fu">str_view</span>(x, <span class="st">&quot;(ab){2,}&quot;</span>)  <span class="co"># the scope of the quantifier is `ab`</span></span></code></pre></div>
 <pre class="rout"><code>[1] │ aaabbb&lt;abab&gt;cdf</code></pre>
 </div>
 </div>
 <div id="greedy-vs.-non-greedy-match" class="section level3 hasAnchor" number="9.3.7">
 <h3><span class="header-section-number">9.3.7</span> Greedy vs. Non-greedy match<a href="string-manipulation.html#greedy-vs.-non-greedy-match" class="anchor-section" aria-label="Anchor link to header"></a></h3>
-<p>The earlier example, as repeated here, shows you that when the RegEx locates the pattern in the string, it prefers to find a <strong>longest match</strong> that satisfies the pattern.</p>
-<div class="sourceCode" id="cb112"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb112-1"><a href="string-manipulation.html#cb112-1" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="st">&quot;Roman numerals: MDCCCLXXXVIII&quot;</span></span>
-<span id="cb112-2"><a href="string-manipulation.html#cb112-2" tabindex="-1"></a><span class="fu">str_view</span>(x, <span class="st">&quot;C{2,}&quot;</span>)</span></code></pre></div>
+<p>The earlier example, as repeated here, shows you that when the Regex locates the pattern in the string, it prefers to find a <strong>longest match</strong> that satisfies the pattern.</p>
+<div class="sourceCode" id="cb117"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb117-1"><a href="string-manipulation.html#cb117-1" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="st">&quot;Roman numerals: MDCCCLXXXVIII&quot;</span></span>
+<span id="cb117-2"><a href="string-manipulation.html#cb117-2" tabindex="-1"></a><span class="fu">str_view</span>(x, <span class="st">&quot;C{2,}&quot;</span>)</span></code></pre></div>
 <pre class="rout"><code>[1] │ Roman numerals: MD&lt;CCC&gt;LXXXVIII</code></pre>
-<p>In the above example, the substring <code>CC</code> should have satisfied the RegEx <code>C{2,}</code> already but the RegEx returns <code>CCC</code> as the first match.</p>
-<p>This is the idea of <strong>greedy</strong> match. In other words, by default, when we apply quantifiers in our regular expressions, the RegEx engine assumes a greedy match (i.e., to find a longest possible match).</p>
+<p>In the above example, the substring <code>CC</code> should have satisfied the Regex <code>C{2,}</code> already but the Regex returns <code>CCC</code> as the first match.</p>
+<p>This is the idea of <strong>greedy</strong> match. In other words, by default, when we apply quantifiers in our regular expressions, the Regex engine assumes a greedy match (i.e., to find a longest possible match).</p>
 <p>To cancel this default greedy match, we can add <code>?</code> after the quantifiers. It applies to all quantifiers we’ve looked at (e.g., <code>?</code>, <code>+</code>, <code>*</code>).</p>
-<p>Before running the following code chunk, please predict their respective outputs.</p>
-<div class="sourceCode" id="cb114"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb114-1"><a href="string-manipulation.html#cb114-1" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="st">&quot;Roman numerals: MDCCCLXXXVIII&quot;</span></span>
-<span id="cb114-2"><a href="string-manipulation.html#cb114-2" tabindex="-1"></a><span class="fu">str_view</span>(x, <span class="st">&quot;CL?&quot;</span>)  <span class="co"># find longest match</span></span>
-<span id="cb114-3"><a href="string-manipulation.html#cb114-3" tabindex="-1"></a><span class="fu">str_view</span>(x, <span class="st">&quot;CL??&quot;</span>)  <span class="co"># find shortest match</span></span>
-<span id="cb114-4"><a href="string-manipulation.html#cb114-4" tabindex="-1"></a><span class="fu">str_view</span>(x, <span class="st">&quot;CLX+&quot;</span>)  <span class="co"># find longest match</span></span>
-<span id="cb114-5"><a href="string-manipulation.html#cb114-5" tabindex="-1"></a><span class="fu">str_view</span>(x, <span class="st">&quot;CLX+?&quot;</span>)  <span class="co"># find shortest match</span></span>
-<span id="cb114-6"><a href="string-manipulation.html#cb114-6" tabindex="-1"></a><span class="fu">str_view</span>(x, <span class="st">&quot;CLX*&quot;</span>)  <span class="co"># find longest match</span></span>
-<span id="cb114-7"><a href="string-manipulation.html#cb114-7" tabindex="-1"></a><span class="fu">str_view</span>(x, <span class="st">&quot;CLX*?&quot;</span>)  <span class="co"># find shortest match</span></span></code></pre></div>
+<div class="try">
+<p>Before running the code chunk below, predict the output of each line. Specifically, determine how many matches each pattern will return and what exact substring will be matched.</p>
+<div class="sourceCode" id="cb119"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb119-1"><a href="string-manipulation.html#cb119-1" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="st">&quot;Roman numerals: MDCCCLXXXVIII&quot;</span></span>
+<span id="cb119-2"><a href="string-manipulation.html#cb119-2" tabindex="-1"></a><span class="fu">str_view</span>(x, <span class="st">&quot;CL?&quot;</span>)  <span class="co"># find longest match</span></span>
+<span id="cb119-3"><a href="string-manipulation.html#cb119-3" tabindex="-1"></a><span class="fu">str_view</span>(x, <span class="st">&quot;CL??&quot;</span>)  <span class="co"># find shortest match</span></span>
+<span id="cb119-4"><a href="string-manipulation.html#cb119-4" tabindex="-1"></a><span class="fu">str_view</span>(x, <span class="st">&quot;CLX+&quot;</span>)  <span class="co"># find longest match</span></span>
+<span id="cb119-5"><a href="string-manipulation.html#cb119-5" tabindex="-1"></a><span class="fu">str_view</span>(x, <span class="st">&quot;CLX+?&quot;</span>)  <span class="co"># find shortest match</span></span>
+<span id="cb119-6"><a href="string-manipulation.html#cb119-6" tabindex="-1"></a><span class="fu">str_view</span>(x, <span class="st">&quot;CLX*&quot;</span>)  <span class="co"># find longest match</span></span>
+<span id="cb119-7"><a href="string-manipulation.html#cb119-7" tabindex="-1"></a><span class="fu">str_view</span>(x, <span class="st">&quot;CLX*?&quot;</span>)  <span class="co"># find shortest match</span></span></code></pre></div>
+</div>
 <div class="danger">
 <p>Please make sure not to confuse the two <code>?</code> metacharacters. When a quantifier <code>?</code> is coupled with another <code>?</code>, the first <code>?</code> specifies <strong>0 or 1 occurrence</strong> of the preceding character whereas the second <code>?</code> indicates a preference for the <strong>shortest possible</strong> match.</p>
 </div>
 </div>
 <div id="group-and-back-reference" class="section level3 hasAnchor" number="9.3.8">
 <h3><span class="header-section-number">9.3.8</span> Group and Back-reference<a href="string-manipulation.html#group-and-back-reference" class="anchor-section" aria-label="Anchor link to header"></a></h3>
-<div class="sourceCode" id="cb115"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb115-1"><a href="string-manipulation.html#cb115-1" tabindex="-1"></a><span class="co"># `fruit` is a preloaded vector from `stringr`</span></span>
-<span id="cb115-2"><a href="string-manipulation.html#cb115-2" tabindex="-1"></a>x <span class="ot">&lt;-</span> fruit <span class="sc">%&gt;%</span></span>
-<span id="cb115-3"><a href="string-manipulation.html#cb115-3" tabindex="-1"></a>    <span class="fu">head</span>(<span class="dv">10</span>)</span>
-<span id="cb115-4"><a href="string-manipulation.html#cb115-4" tabindex="-1"></a>x</span></code></pre></div>
+<div class="sourceCode" id="cb120"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb120-1"><a href="string-manipulation.html#cb120-1" tabindex="-1"></a><span class="co"># `fruit` is a preloaded vector from `stringr`</span></span>
+<span id="cb120-2"><a href="string-manipulation.html#cb120-2" tabindex="-1"></a>x <span class="ot">&lt;-</span> fruit <span class="sc">%&gt;%</span></span>
+<span id="cb120-3"><a href="string-manipulation.html#cb120-3" tabindex="-1"></a>    <span class="fu">head</span>(<span class="dv">10</span>)</span>
+<span id="cb120-4"><a href="string-manipulation.html#cb120-4" tabindex="-1"></a>x</span></code></pre></div>
 <pre class="rout"><code> [1] &quot;apple&quot;        &quot;apricot&quot;      &quot;avocado&quot;      &quot;banana&quot;       &quot;bell pepper&quot; 
  [6] &quot;bilberry&quot;     &quot;blackberry&quot;   &quot;blackcurrant&quot; &quot;blood orange&quot; &quot;blueberry&quot;   </code></pre>
 <p>Let’s take a look at a more complex example now. Suppose we want to extract English fruit names that have a letter repeated twice in a row (e.g., “apple”, “bell pepper”).</p>
 <p>The main challenge is that we don’t know which letters will be repeated in the word. In our previous examples, a quantifier requires a specific character (or a character group) as its anchor <strong>scope</strong>. So how can we construct our regular expression?</p>
 <p>Can we use the metacharacter <code>.</code> along with a quantifier <code>{2}</code> to match any possible alphanumeric character that repeats twice, as shown below?</p>
-<div class="sourceCode" id="cb117"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb117-1"><a href="string-manipulation.html#cb117-1" tabindex="-1"></a><span class="fu">str_view</span>(x, <span class="st">&quot;.{2}&quot;</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb122"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb122-1"><a href="string-manipulation.html#cb122-1" tabindex="-1"></a><span class="fu">str_view</span>(x, <span class="st">&quot;.{2}&quot;</span>)</span></code></pre></div>
 <pre class="rout"><code> [1] │ &lt;ap&gt;&lt;pl&gt;e
  [2] │ &lt;ap&gt;&lt;ri&gt;&lt;co&gt;t
  [3] │ &lt;av&gt;&lt;oc&gt;&lt;ad&gt;o
@@ -1115,10 +1122,11 @@ apple peel</code></pre>
 <p>The results are not what we have expected. The above regular expression only gives us all two-character sequences from each word. The quantifier <code>{2}</code> in the regular expression only indicates the <strong>number of occurrences</strong> of its preceding character (i.e., <code>.</code>), but it says nothing about the requirement that <em>the two characters have to be exactly the same</em>.</p>
 <p>In other words, the regular expression <code>".{2}"</code> matches “any two-character sequences”.</p>
 <hr />
-<p>To solve the problem of matching English fruit words with a repeated character, we need to introduce the concept of <strong>back-reference</strong>.</p>
-<p>The issue with using <code>.</code> to match any character is that the quantifier alone cannot distinguish between characters that repeat in the word. To address this, we need to ask the RegEx engine to <strong>remember</strong> the previously matched character and <strong>quantify</strong> the number of occurrences of the remembered character.</p>
-<p>To achieve this, we can use a <strong>parenthesis</strong> to create a group that captures the previously matched character, and then use a <strong>back-reference</strong> to refer to that group and ensure that the same character is repeated. For example:</p>
-<div class="sourceCode" id="cb119"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb119-1"><a href="string-manipulation.html#cb119-1" tabindex="-1"></a><span class="fu">str_view</span>(x, <span class="st">&quot;(.)</span><span class="sc">\\</span><span class="st">1&quot;</span>)  <span class="do">## two-character sequence </span></span></code></pre></div>
+<p>To match English fruit names that contain a repeated letter (such as <em>apple</em> or <em>berry</em>), we need to use a <strong>back-reference</strong>.</p>
+<p>While the wildcard <code>.</code> matches any single character, adding a quantifier like <code>.{2}</code> only checks for any two consecutive characters—not two identical ones. To match an actual repetition, we have to instruct the regular expression engine to remember a specific character it just matched and check if that exact same character appears again immediately afterward.</p>
+<p>We accomplish this in two steps: first, wrap <code>.</code> in parentheses <code>(.)</code> to create a <strong>capturing group</strong> that stores the matched character in memory; second, use a <strong>back-reference</strong> <code>\1</code> right after it to require an exact duplicate of whatever character was captured in that first group.</p>
+<p>For example:</p>
+<div class="sourceCode" id="cb124"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb124-1"><a href="string-manipulation.html#cb124-1" tabindex="-1"></a><span class="fu">str_view</span>(x, <span class="st">&quot;(.)</span><span class="sc">\\</span><span class="st">1&quot;</span>)  <span class="do">## two-character sequence </span></span></code></pre></div>
 <pre class="rout"><code> [1] │ a&lt;pp&gt;le
  [5] │ be&lt;ll&gt; pe&lt;pp&gt;er
  [6] │ bilbe&lt;rr&gt;y
@@ -1129,10 +1137,10 @@ apple peel</code></pre>
 <p>In this regular expression:</p>
 <ul>
 <li><code>.</code>: matches any character.</li>
-<li><code>(.)</code>: the <strong>parenthesis</strong> creates a group to capture the matched character. Internally, the RegEx engine numbers all <em>groups</em> serially from left to right.</li>
+<li><code>(.)</code>: the <strong>parenthesis</strong> creates a group to capture the matched character. Internally, the Regex engine numbers all <em>groups</em> serially from left to right.</li>
 <li><code>\\1</code>: This is a <strong>back-reference</strong> to the first group. The same logic applies to the second group of the regular expression (i.e., <code>\\2</code>). This back-reference ensures that the second character of the match has to be the same as the previous match (i.e., the same character is repeated).</li>
 </ul>
-<p>Therefore, <code>(.)\\1</code> means that when the RegEx engine matches a character (i.e., <code>.</code> = any character), there must be another occurrence of the same character following it. (Note: This is a regex for two-character matches!)</p>
+<p>Therefore, <code>(.)\\1</code> means that when the Regex engine matches a character (i.e., <code>.</code> = any character), there must be another occurrence of the same character following it. (Note: This is a regex for two-character matches!)</p>
 <hr />
 <div class="exercise">
 <p><span id="exr:unlabeled-div-1" class="exercise"><strong>Exercise 9.1  </strong></span>With the same set of fruit names in <code>x</code>, how do we match fruits with a <code>abab</code> pattern, such as “banana”?</p>
@@ -1156,65 +1164,66 @@ apple peel</code></pre>
 </div>
 <div id="pattern-matching" class="section level2 hasAnchor" number="9.4">
 <h2><span class="header-section-number">9.4</span> Pattern Matching<a href="string-manipulation.html#pattern-matching" class="anchor-section" aria-label="Anchor link to header"></a></h2>
-<p>This section will show you examples of how we can make use of regular expressions to process strings. In <code>stringr</code>, there are a list of verbs that we can use with regular expressions:</p>
+<p>This section will show you practical examples of how we can utilize regular expressions to extract text patterns and perform common text preprocessing tasks.</p>
+<p>In <code>stringr</code>, there are a list of verbs that we can use with regular expressions:</p>
 <p><img src="images/regex-illustration.png" alt="" width="100%" /></p>
 <p><img src="images/stringr-verb.png" alt="" width="90%" /></p>
-<p>In the following example, we use the upper-casing <code>STRING</code> to refer to the <strong>character vector</strong> to which the <code>PATTERN</code> (i.e., regular expression) is matched.</p>
+<p>In the following examples, we use the uppercase placeholders <code>STRING</code> and <code>PATTERN</code> to represent the two primary arguments in <code>stringr</code> functions:</p>
 <ul>
-<li><code>STRING</code>: a vector of text sequences (e.g., <code>x</code> with 10 English fruit names)</li>
-<li><code>PATTERN</code>: a regular expression for a match</li>
+<li><code>STRING</code>: A character vector of text sequences to search through (such as a vector of words, sentences, or documents).</li>
+<li><code>PATTERN</code>: A regular expression specifying the target text pattern.</li>
 </ul>
-<div class="sourceCode" id="cb124"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb124-1"><a href="string-manipulation.html#cb124-1" tabindex="-1"></a><span class="do">## `STRING` use ten fruit names as an example</span></span>
-<span id="cb124-2"><a href="string-manipulation.html#cb124-2" tabindex="-1"></a>x <span class="ot">&lt;-</span> fruit <span class="sc">%&gt;%</span></span>
-<span id="cb124-3"><a href="string-manipulation.html#cb124-3" tabindex="-1"></a>    <span class="fu">head</span>(<span class="dv">10</span>)</span>
-<span id="cb124-4"><a href="string-manipulation.html#cb124-4" tabindex="-1"></a>x</span></code></pre></div>
+<div class="sourceCode" id="cb129"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb129-1"><a href="string-manipulation.html#cb129-1" tabindex="-1"></a><span class="do">## Define `STRING` using the first ten fruit names</span></span>
+<span id="cb129-2"><a href="string-manipulation.html#cb129-2" tabindex="-1"></a>x <span class="ot">&lt;-</span> fruit <span class="sc">%&gt;%</span></span>
+<span id="cb129-3"><a href="string-manipulation.html#cb129-3" tabindex="-1"></a>    <span class="fu">head</span>(<span class="dv">10</span>)</span>
+<span id="cb129-4"><a href="string-manipulation.html#cb129-4" tabindex="-1"></a>x</span></code></pre></div>
 <pre class="rout"><code> [1] &quot;apple&quot;        &quot;apricot&quot;      &quot;avocado&quot;      &quot;banana&quot;       &quot;bell pepper&quot; 
  [6] &quot;bilberry&quot;     &quot;blackberry&quot;   &quot;blackcurrant&quot; &quot;blood orange&quot; &quot;blueberry&quot;   </code></pre>
 <div id="str_detect" class="section level3 hasAnchor" number="9.4.1">
 <h3><span class="header-section-number">9.4.1</span> <code>str_detect()</code><a href="string-manipulation.html#str_detect" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><code>str_detect(STRING, PATTERN)</code>: The function can be used to find out which strings in <code>STRING</code> have a match with the given <code>PATTERN</code>. It returns a <strong>binary</strong> output, indicating whether each element of <code>STRING</code> has a match or not.</li>
+<li><code>str_detect(STRING, PATTERN)</code>: Checks whether each element in <code>STRING</code> contains at least one match for <code>PATTERN</code>. It returns a <strong>logical vector</strong> (<code>TRUE</code> or <code>FALSE</code>) of the same length as <code>STRING</code>.</li>
 </ul>
-<div class="sourceCode" id="cb126"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb126-1"><a href="string-manipulation.html#cb126-1" tabindex="-1"></a><span class="fu">str_detect</span>(x, <span class="st">&quot;e$&quot;</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb131"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb131-1"><a href="string-manipulation.html#cb131-1" tabindex="-1"></a><span class="fu">str_detect</span>(x, <span class="st">&quot;e$&quot;</span>)</span></code></pre></div>
 <pre class="rout"><code> [1]  TRUE FALSE FALSE FALSE FALSE FALSE FALSE FALSE  TRUE FALSE</code></pre>
-<p>In the above example, the regular expression <code>e$</code> is used to match the character “e” in the text-final position. As a result, two strings from <code>x</code> that have a match include:</p>
-<div class="sourceCode" id="cb128"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb128-1"><a href="string-manipulation.html#cb128-1" tabindex="-1"></a>x[<span class="fu">str_detect</span>(x, <span class="st">&quot;e$&quot;</span>)]</span></code></pre></div>
+<p>In this example, the regular expression <code>e$</code> matches the letter “e” at the end of a string. We can use this logical output to filter <code>x</code> and view the two matching fruit names:</p>
+<div class="sourceCode" id="cb133"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb133-1"><a href="string-manipulation.html#cb133-1" tabindex="-1"></a>x[<span class="fu">str_detect</span>(x, <span class="st">&quot;e$&quot;</span>)]</span></code></pre></div>
 <pre class="rout"><code>[1] &quot;apple&quot;        &quot;blood orange&quot;</code></pre>
-<p>Also, with the output of <code>str_detect()</code>, we can easily compute the total number of strings that have (at least) one match of the pattern (Please note that this is NOT necessarily the total number of matches!):</p>
-<div class="sourceCode" id="cb130"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb130-1"><a href="string-manipulation.html#cb130-1" tabindex="-1"></a><span class="fu">sum</span>(<span class="fu">str_detect</span>(x, <span class="st">&quot;e$&quot;</span>))</span></code></pre></div>
+<p>Because R treats <code>TRUE</code> as <code>1</code> and <code>FALSE</code> as <code>0</code>, we can also wrap <code>str_detect()</code> inside <code>sum()</code> to count how many elements in <code>x</code> contain at least one match (note that this counts matching <em>strings</em>, not the total number of individual <em>pattern occurrences</em>):</p>
+<div class="sourceCode" id="cb135"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb135-1"><a href="string-manipulation.html#cb135-1" tabindex="-1"></a><span class="fu">sum</span>(<span class="fu">str_detect</span>(x, <span class="st">&quot;e$&quot;</span>))</span></code></pre></div>
 <pre class="rout"><code>[1] 2</code></pre>
 </div>
 <div id="str_subset" class="section level3 hasAnchor" number="9.4.2">
 <h3><span class="header-section-number">9.4.2</span> <code>str_subset()</code><a href="string-manipulation.html#str_subset" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><code>str_subset(STRING, PATTERN)</code>: The function can be used to subset the <code>STRING</code> by identifying elements that have either a <em>full or partial match</em> of the <code>PATTERN</code> (character). It returns a subset of the original <code>STRING</code>.</li>
+<li><code>str_subset(STRING, PATTERN)</code>: Filters <code>STRING</code> and returns only the elements that contain a <em>full or partial match</em> for <code>PATTERN</code>. Unlike <code>str_detect()</code>, which returns <code>TRUE</code> or <code>FALSE</code> values, <code>str_subset()</code> directly returns the matching text strings themselves.</li>
 </ul>
-<div class="sourceCode" id="cb132"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb132-1"><a href="string-manipulation.html#cb132-1" tabindex="-1"></a><span class="fu">str_subset</span>(x, <span class="st">&quot;e$&quot;</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb137"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb137-1"><a href="string-manipulation.html#cb137-1" tabindex="-1"></a><span class="fu">str_subset</span>(x, <span class="st">&quot;e$&quot;</span>)</span></code></pre></div>
 <pre class="rout"><code>[1] &quot;apple&quot;        &quot;blood orange&quot;</code></pre>
-<p>Please note that <code>str_subset()</code> in the above example is the same as the following verbose version using <code>str_detect()</code>:</p>
-<div class="sourceCode" id="cb134"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb134-1"><a href="string-manipulation.html#cb134-1" tabindex="-1"></a>x[<span class="fu">str_detect</span>(x, <span class="st">&quot;e$&quot;</span>)]  <span class="do">## verbose version</span></span></code></pre></div>
+<p>This single function is a convenient shorthand for subsetting <code>x</code> manually with <code>str_detect()</code>:</p>
+<div class="sourceCode" id="cb139"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb139-1"><a href="string-manipulation.html#cb139-1" tabindex="-1"></a>x[<span class="fu">str_detect</span>(x, <span class="st">&quot;e$&quot;</span>)]  <span class="do">## verbose equivalent</span></span></code></pre></div>
 <pre class="rout"><code>[1] &quot;apple&quot;        &quot;blood orange&quot;</code></pre>
 </div>
 <div id="str_extract" class="section level3 hasAnchor" number="9.4.3">
 <h3><span class="header-section-number">9.4.3</span> <code>str_extract()</code><a href="string-manipulation.html#str_extract" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><code>str_extract(STRING, PATTERN)</code>: The function can be used to extract the content of the first match of the <code>PATTERN</code> in each string of <code>STRING</code>. It returns a character vector including the first match of each string in <code>STRING</code>.</li>
+<li><code>str_extract(STRING, PATTERN)</code>: Extracts the substring corresponding to the <strong>first match</strong> of <code>PATTERN</code> in each element of <code>STRING</code>. It returns a character vector of the same length as <code>STRING</code>, returning <code>NA</code> for any string that does not contain a match.</li>
 </ul>
-<div class="sourceCode" id="cb136"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb136-1"><a href="string-manipulation.html#cb136-1" tabindex="-1"></a><span class="fu">str_extract</span>(x, <span class="st">&quot;[aeiou]&quot;</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb141"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb141-1"><a href="string-manipulation.html#cb141-1" tabindex="-1"></a><span class="fu">str_extract</span>(x, <span class="st">&quot;[aeiou]&quot;</span>)</span></code></pre></div>
 <pre class="rout"><code> [1] &quot;a&quot; &quot;a&quot; &quot;a&quot; &quot;a&quot; &quot;e&quot; &quot;i&quot; &quot;a&quot; &quot;a&quot; &quot;o&quot; &quot;u&quot;</code></pre>
-<p>In the above example, the regular expression <code>[aeiou]</code> is used to match a one-character sequence where the character should be one of the vowel characters (i.e., <code>[aeiou]</code>). The function <code>str_extract()</code> extracts the <strong>first occurrence</strong> of the match for the specified pattern in each string in <code>STRING</code>. (If there is no match in the string, <code>NA</code> is returned.)</p>
+<p>In this example, the regular expression <code>[aeiou]</code> matches any single lowercase vowel. Because <code>str_extract()</code> stops after the first occurrence in each element, it returns only the very first vowel found in each fruit name.</p>
 <div class="try">
-<p>Please compare <code>str_extract()</code> with <code>str_subset()</code> and ensure that you understand their differences.</p>
-<div class="sourceCode" id="cb138"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb138-1"><a href="string-manipulation.html#cb138-1" tabindex="-1"></a><span class="fu">str_subset</span>(x, <span class="st">&quot;[aeiou]&quot;</span>)</span></code></pre></div>
+<p>Compare the output of <code>str_extract()</code> above with <code>str_subset()</code> below, and make sure you understand the difference between extracting a matched substring and returning the entire matching element.</p>
+<div class="sourceCode" id="cb143"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb143-1"><a href="string-manipulation.html#cb143-1" tabindex="-1"></a><span class="fu">str_subset</span>(x, <span class="st">&quot;[aeiou]&quot;</span>)</span></code></pre></div>
 <pre class="rout"><code> [1] &quot;apple&quot;        &quot;apricot&quot;      &quot;avocado&quot;      &quot;banana&quot;       &quot;bell pepper&quot; 
  [6] &quot;bilberry&quot;     &quot;blackberry&quot;   &quot;blackcurrant&quot; &quot;blood orange&quot; &quot;blueberry&quot;   </code></pre>
 </div>
 <hr />
-<p>A string in <code>STRING</code> may have more than one match. It is therefore important to note that <code>str_extract()</code> only extracts the <strong>first match</strong> of the string. To extract <strong>all matches</strong> from the strings, use <code>str_extract_all()</code>:</p>
-<div class="sourceCode" id="cb140"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb140-1"><a href="string-manipulation.html#cb140-1" tabindex="-1"></a><span class="do">## find all vowel characters from the strings</span></span>
-<span id="cb140-2"><a href="string-manipulation.html#cb140-2" tabindex="-1"></a><span class="fu">str_extract</span>(x, <span class="st">&quot;[aeiou]&quot;</span>)  <span class="do">## find only the first match of each string</span></span></code></pre></div>
+<p>When a string contains multiple occurrences of a pattern, <code>str_extract()</code> still returns only the <strong>first match</strong>. To extract <strong>every match</strong> within each string, use <code>str_extract_all()</code>, which returns a list of character vectors:</p>
+<div class="sourceCode" id="cb145"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb145-1"><a href="string-manipulation.html#cb145-1" tabindex="-1"></a><span class="do">## extract vowel characters from each string</span></span>
+<span id="cb145-2"><a href="string-manipulation.html#cb145-2" tabindex="-1"></a><span class="fu">str_extract</span>(x, <span class="st">&quot;[aeiou]&quot;</span>)  <span class="do">## returns only the first vowel in each string</span></span></code></pre></div>
 <pre class="rout"><code> [1] &quot;a&quot; &quot;a&quot; &quot;a&quot; &quot;a&quot; &quot;e&quot; &quot;i&quot; &quot;a&quot; &quot;a&quot; &quot;o&quot; &quot;u&quot;</code></pre>
-<div class="sourceCode" id="cb142"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb142-1"><a href="string-manipulation.html#cb142-1" tabindex="-1"></a><span class="fu">str_extract_all</span>(x, <span class="st">&quot;[aeiou]&quot;</span>)  <span class="do">## find all the matches of each string</span></span></code></pre></div>
+<div class="sourceCode" id="cb147"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb147-1"><a href="string-manipulation.html#cb147-1" tabindex="-1"></a><span class="fu">str_extract_all</span>(x, <span class="st">&quot;[aeiou]&quot;</span>)  <span class="do">## returns all vowels in each string as a list</span></span></code></pre></div>
 <pre class="rout"><code>[[1]]
 [1] &quot;a&quot; &quot;e&quot;
 
@@ -1245,26 +1254,25 @@ apple peel</code></pre>
 [[10]]
 [1] &quot;u&quot; &quot;e&quot; &quot;e&quot;</code></pre>
 <div class="warning">
-<p>In regular expression matching, a <strong>string</strong> is a sequence of characters that you want to search for a specific <strong>pattern</strong> (i.e., the regular expression). The pattern is a sequence of characters that define a search pattern.</p>
-<p>A <strong>match</strong> is a sequence of characters in the string that satisfies the specified pattern. Depending on how you structure your regular expression, the match can be either the <strong>entire string</strong> or a <strong>sub-part</strong> of it.</p>
-<p>When using these functions, it’s important to note whether the returned output is a partial sub-string or the entire string, as this can have important implications in computational text analytics.</p>
-<div class="sourceCode" id="cb144"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb144-1"><a href="string-manipulation.html#cb144-1" tabindex="-1"></a><span class="do">## find one vowel letter at the string-initial position</span></span>
-<span id="cb144-2"><a href="string-manipulation.html#cb144-2" tabindex="-1"></a><span class="fu">str_extract</span>(x, <span class="st">&quot;^[aeoiu]&quot;</span>)</span></code></pre></div>
+<p>In pattern matching, it is important to distinguish between the <strong>string</strong> (the input text being searched), the <strong>pattern</strong> (the regular expression), and the <strong>match</strong> (the exact substring that satisfies the pattern). Depending on how you write your pattern, the extracted match may be a small substring or the entire string.</p>
+<p>Recognizing whether your regex captures a partial substring or a full word is critical in computational text analysis:</p>
+<div class="sourceCode" id="cb149"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb149-1"><a href="string-manipulation.html#cb149-1" tabindex="-1"></a><span class="do">## extract only the string-initial vowel character</span></span>
+<span id="cb149-2"><a href="string-manipulation.html#cb149-2" tabindex="-1"></a><span class="fu">str_extract</span>(x, <span class="st">&quot;^[aeiou]&quot;</span>)</span></code></pre></div>
 <pre class="rout"><code> [1] &quot;a&quot; &quot;a&quot; &quot;a&quot; NA  NA  NA  NA  NA  NA  NA </code></pre>
-<div class="sourceCode" id="cb146"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb146-1"><a href="string-manipulation.html#cb146-1" tabindex="-1"></a><span class="do">## find strings with string-initial vowel letter</span></span>
-<span id="cb146-2"><a href="string-manipulation.html#cb146-2" tabindex="-1"></a><span class="fu">str_extract</span>(x, <span class="st">&quot;^[aeiou].+&quot;</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb151"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb151-1"><a href="string-manipulation.html#cb151-1" tabindex="-1"></a><span class="do">## extract the entire word if it begins with a vowel</span></span>
+<span id="cb151-2"><a href="string-manipulation.html#cb151-2" tabindex="-1"></a><span class="fu">str_extract</span>(x, <span class="st">&quot;^[aeiou].+&quot;</span>)</span></code></pre></div>
 <pre class="rout"><code> [1] &quot;apple&quot;   &quot;apricot&quot; &quot;avocado&quot; NA        NA        NA        NA       
  [8] NA        NA        NA       </code></pre>
-<p>In the above example, the regular expression <strong>“<code>^[aeiou]</code>”</strong> matches only <strong>one character</strong> that appears at the beginning of a string and is either an “a”, “e”, “o”, “i”, or “u”. The “^” symbol specifies that the character must appear at the start of the string. The match is always a one-character sequence.</p>
-<p>In contrast, the regular expression <strong>“<code>^[aeiou].+</code>”</strong> matches any sequence of characters (of variable lengths) that begins with one of the vowels “a”, “e”, “o”, “i”, or “u” and is followed by one or more characters of any type (represented by the “.”), regardless of what they are. The “+” symbol specifies that there must be at least one additional character present in the string. The match can be of variable lengths.</p>
+<p>In the first example, <code>^[aeiou]</code> matches only a <strong>single character</strong> at the start of a string (anchored by <code>^</code>) that is one of the five vowels. The returned match is always one character long.</p>
+<p>In the second example, <code>^[aeiou].+</code> matches a vowel at the start of a string followed by one or more additional characters of any kind (<code>.+</code>). Because <code>.+</code> is greedy and consumes the rest of the text, the returned match spans the entire string (provided it has at least two characters).</p>
 </div>
 </div>
 <div id="str_match" class="section level3 hasAnchor" number="9.4.4">
 <h3><span class="header-section-number">9.4.4</span> <code>str_match()</code><a href="string-manipulation.html#str_match" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><code>str_match(STRING, PATTERN)</code>: Like <code>str_extract(),</code> this function can be used to extract the content of the first match of the <code>PATTERN</code> in each string of <code>STRING</code>. However, it has an additional functionality: it returns not only the matches but also the <strong>capture group</strong>. The capture group refers to the characters in the regular expression that are enclosed in <strong>parentheses</strong>.</li>
+<li><code>str_match(STRING, PATTERN)</code>: Like <code>str_extract()</code>, this function extracts the <strong>first match</strong> of <code>PATTERN</code> in each element of <code>STRING</code>. However, it also extracts the individual <strong>capture groups</strong>—sub-patterns enclosed in <strong>parentheses</strong> <code>()</code> within your regular expression. Instead of a simple vector, <code>str_match()</code> returns a character matrix where the first column contains the full match and each subsequent column contains a capture group.</li>
 </ul>
-<div class="sourceCode" id="cb148"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb148-1"><a href="string-manipulation.html#cb148-1" tabindex="-1"></a><span class="fu">str_match</span>(x, <span class="st">&quot;(bl)([aeiou]+)&quot;</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb153"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb153-1"><a href="string-manipulation.html#cb153-1" tabindex="-1"></a><span class="fu">str_match</span>(x, <span class="st">&quot;(bl)([aeiou]+)&quot;</span>)</span></code></pre></div>
 <pre class="rout"><code>      [,1]   [,2] [,3]
  [1,] NA     NA   NA  
  [2,] NA     NA   NA  
@@ -1276,23 +1284,22 @@ apple peel</code></pre>
  [8,] &quot;bla&quot;  &quot;bl&quot; &quot;a&quot; 
  [9,] &quot;bloo&quot; &quot;bl&quot; &quot;oo&quot;
 [10,] &quot;blue&quot; &quot;bl&quot; &quot;ue&quot;</code></pre>
-<p>In the above example, the regular expression <strong><code>"(bl)([aeiou]+)"</code></strong> has two parts, or two <strong>capture groups</strong>, separated by parentheses:</p>
+<p>In this example, the regular expression <code>"(bl)([aeiou]+)"</code> defines two <strong>capture groups</strong>:</p>
 <ul>
-<li><strong>“<code>(bl)</code>”</strong>: This capture group matches the exact sequence of characters “bl” in the string.</li>
-<li><strong>“<code>([aeiou]+)</code>”</strong>: This capture group matches one or more consecutive occurrences of any vowel letter (a, e, i, o, u).</li>
+<li><strong><code>(bl)</code></strong>: The first capture group matches the exact letter sequence “bl”.</li>
+<li><strong><code>([aeiou]+)</code></strong>: The second capture group matches one or more consecutive vowels (a, e, i, o, u).</li>
 </ul>
-<p>So, when this regular expression is used with a function like <code>str_match()</code> in R, it will search for all matches of the pattern in the input string and return both the <strong>matches</strong> and the <strong>capture groups</strong> as a two-dimensional character vector.</p>
-<p>We can easily get the vowel sequences from each match:</p>
-<div class="sourceCode" id="cb150"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb150-1"><a href="string-manipulation.html#cb150-1" tabindex="-1"></a>m <span class="ot">&lt;-</span> <span class="fu">str_match</span>(x, <span class="st">&quot;(bl)([aeiou]+)&quot;</span>)</span>
-<span id="cb150-2"><a href="string-manipulation.html#cb150-2" tabindex="-1"></a>m[, <span class="dv">3</span>]  <span class="do">## col1: match; col2: 1st group; col3: 2nd group</span></span></code></pre></div>
+<p>When run on <code>x</code>, <code>str_match()</code> returns a two-dimensional character matrix containing both the complete match and each captured component. This structure makes it easy to isolate a specific sub-pattern—such as extracting only the vowel sequence from the second capture group:</p>
+<div class="sourceCode" id="cb155"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb155-1"><a href="string-manipulation.html#cb155-1" tabindex="-1"></a>m <span class="ot">&lt;-</span> <span class="fu">str_match</span>(x, <span class="st">&quot;(bl)([aeiou]+)&quot;</span>)</span>
+<span id="cb155-2"><a href="string-manipulation.html#cb155-2" tabindex="-1"></a>m[, <span class="dv">3</span>]  <span class="do">## col 1: full match; col 2: 1st group; col 3: 2nd group</span></span></code></pre></div>
 <pre class="rout"><code> [1] NA   NA   NA   NA   NA   NA   &quot;a&quot;  &quot;a&quot;  &quot;oo&quot; &quot;ue&quot;</code></pre>
 <hr />
-<p>We can compare the results from <code>str_extract()</code>:</p>
-<div class="sourceCode" id="cb152"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb152-1"><a href="string-manipulation.html#cb152-1" tabindex="-1"></a><span class="fu">str_extract</span>(x, <span class="st">&quot;(bl)([aeiou]+)&quot;</span>)</span></code></pre></div>
+<p>Compare this matrix output with <code>str_extract()</code>, which returns only the complete match as a one-dimensional character vector:</p>
+<div class="sourceCode" id="cb157"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb157-1"><a href="string-manipulation.html#cb157-1" tabindex="-1"></a><span class="fu">str_extract</span>(x, <span class="st">&quot;(bl)([aeiou]+)&quot;</span>)</span></code></pre></div>
 <pre class="rout"><code> [1] NA     NA     NA     NA     NA     NA     &quot;bla&quot;  &quot;bla&quot;  &quot;bloo&quot; &quot;blue&quot;</code></pre>
 <hr />
-<p>Similarly, if you need information for all the matches from the string (not merely the first match), you need <code>str_match_all()</code>:</p>
-<div class="sourceCode" id="cb154"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb154-1"><a href="string-manipulation.html#cb154-1" tabindex="-1"></a><span class="fu">str_match_all</span>(x, <span class="st">&quot;([pb])([aeiou]+)&quot;</span>)</span></code></pre></div>
+<p>Just like <code>str_extract_all()</code>, if you need to extract <strong>all matches</strong> and their capture groups from each string—rather than stopping after the first match—use <code>str_match_all()</code>, which returns a list of character matrices:</p>
+<div class="sourceCode" id="cb159"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb159-1"><a href="string-manipulation.html#cb159-1" tabindex="-1"></a><span class="fu">str_match_all</span>(x, <span class="st">&quot;([pb])([aeiou]+)&quot;</span>)</span></code></pre></div>
 <pre class="rout"><code>[[1]]
      [,1] [,2] [,3]
 
@@ -1330,12 +1337,12 @@ apple peel</code></pre>
 [[10]]
      [,1] [,2] [,3]
 [1,] &quot;be&quot; &quot;b&quot;  &quot;e&quot; </code></pre>
-<p>The regular expression <strong>“<code>([pb])([aeiou]+)</code>”</strong> consists of two capture groups enclosed in parentheses.</p>
+<p>Here, the pattern <code>"([pb])([aeiou]+)"</code> also uses two capture groups:</p>
 <ul>
-<li>The first capture group <strong>“<code>([pb])</code>”</strong> matches either the letter “p” or “b”.</li>
-<li>The second capture group <strong>“<code>([aeiou]+)</code>”</strong> matches one or more vowels (i.e., “a”, “e”, “i”, “o”, “u”).</li>
+<li><strong><code>([pb])</code></strong>: Matches either the letter “p” or “b”.</li>
+<li><strong><code>([aeiou]+)</code></strong>: Matches one or more consecutive vowels.</li>
 </ul>
-<p>Therefore, this regular expression can be used to match any sequence that starts with either “p” or “b”, followed by one or more vowels. Please note that “bell pepper” has three matches and “bilberry” has two matches.</p>
+<p>Together, this pattern matches any consonant-vowel sequence beginning with “p” or “b”. Notice that in the list output, multi-match strings return multi-row matrices—for example, “bell pepper” returns three matches (“be”, “pe”, “pe”), while “bilberry” returns two (“bi”, “be”).</p>
 <div class="exercise">
 <p><span id="exr:unlabeled-div-4" class="exercise"><strong>Exercise 9.4  </strong></span>How do you use <code>str_match()</code> to find out all the <code>"c"+Vowel</code> structures, and at the same time identify which vowels follow the letter <code>c</code>?</p>
 <pre class="rout"><code>[2] │ apri&lt;co&gt;t
@@ -1378,25 +1385,25 @@ apple peel</code></pre>
 <div id="str_replace" class="section level3 hasAnchor" number="9.4.5">
 <h3><span class="header-section-number">9.4.5</span> <code>str_replace()</code><a href="string-manipulation.html#str_replace" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><code>str_replace(STRING, PATTERN, REPLACEMENT)</code>: The function can be used to replace the first match of the <code>PATTERN</code> in each string with <code>REPLACEMENT</code>.</li>
+<li><code>str_replace(STRING, PATTERN, REPLACEMENT)</code>: Replaces the <strong>first match</strong> of <code>PATTERN</code> in each element of <code>STRING</code> with <code>REPLACEMENT</code>.</li>
 </ul>
-<div class="sourceCode" id="cb159"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb159-1"><a href="string-manipulation.html#cb159-1" tabindex="-1"></a><span class="fu">str_replace</span>(<span class="at">string =</span> x, <span class="at">pattern =</span> <span class="st">&quot;[aeiou]&quot;</span>, <span class="at">replacement =</span> <span class="st">&quot;V&quot;</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb164"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb164-1"><a href="string-manipulation.html#cb164-1" tabindex="-1"></a><span class="fu">str_replace</span>(<span class="at">string =</span> x, <span class="at">pattern =</span> <span class="st">&quot;[aeiou]&quot;</span>, <span class="at">replacement =</span> <span class="st">&quot;V&quot;</span>)</span></code></pre></div>
 <pre class="rout"><code> [1] &quot;Vpple&quot;        &quot;Vpricot&quot;      &quot;Vvocado&quot;      &quot;bVnana&quot;       &quot;bVll pepper&quot; 
  [6] &quot;bVlberry&quot;     &quot;blVckberry&quot;   &quot;blVckcurrant&quot; &quot;blVod orange&quot; &quot;blVeberry&quot;   </code></pre>
-<p>Similarly, if you want to replace all the matches in the string, use <code>str_replace_all()</code>.</p>
-<div class="sourceCode" id="cb161"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb161-1"><a href="string-manipulation.html#cb161-1" tabindex="-1"></a><span class="fu">str_replace_all</span>(<span class="at">string =</span> x, <span class="at">pattern =</span> <span class="st">&quot;[aeiou]&quot;</span>, <span class="at">replacement =</span> <span class="st">&quot;V&quot;</span>)</span></code></pre></div>
+<p>To replace <strong>every match</strong> throughout each string rather than stopping after the first occurrence, use <code>str_replace_all()</code>:</p>
+<div class="sourceCode" id="cb166"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb166-1"><a href="string-manipulation.html#cb166-1" tabindex="-1"></a><span class="fu">str_replace_all</span>(<span class="at">string =</span> x, <span class="at">pattern =</span> <span class="st">&quot;[aeiou]&quot;</span>, <span class="at">replacement =</span> <span class="st">&quot;V&quot;</span>)</span></code></pre></div>
 <pre class="rout"><code> [1] &quot;VpplV&quot;        &quot;VprVcVt&quot;      &quot;VvVcVdV&quot;      &quot;bVnVnV&quot;       &quot;bVll pVppVr&quot; 
  [6] &quot;bVlbVrry&quot;     &quot;blVckbVrry&quot;   &quot;blVckcVrrVnt&quot; &quot;blVVd VrVngV&quot; &quot;blVVbVrry&quot;   </code></pre>
 </div>
 <div id="str_split" class="section level3 hasAnchor" number="9.4.6">
 <h3><span class="header-section-number">9.4.6</span> <code>str_split()</code><a href="string-manipulation.html#str_split" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><code>str_split(STRING, PATTERN)</code>: The function can be use to split each string in <code>STRING</code> based on the <code>PATTERN</code> (i.e., using the <code>PATTERN</code> as the delimiter for tokenization).</li>
+<li><code>str_split(STRING, PATTERN)</code>: Splits each string in <code>STRING</code> into smaller substrings wherever <code>PATTERN</code> occurs, effectively treating <code>PATTERN</code> as a delimiter for tokenization.</li>
 </ul>
-<div class="sourceCode" id="cb163"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb163-1"><a href="string-manipulation.html#cb163-1" tabindex="-1"></a><span class="fu">print</span>(x)</span></code></pre></div>
+<div class="sourceCode" id="cb168"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb168-1"><a href="string-manipulation.html#cb168-1" tabindex="-1"></a><span class="fu">print</span>(x)</span></code></pre></div>
 <pre class="rout"><code> [1] &quot;apple&quot;        &quot;apricot&quot;      &quot;avocado&quot;      &quot;banana&quot;       &quot;bell pepper&quot; 
  [6] &quot;bilberry&quot;     &quot;blackberry&quot;   &quot;blackcurrant&quot; &quot;blood orange&quot; &quot;blueberry&quot;   </code></pre>
-<div class="sourceCode" id="cb165"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb165-1"><a href="string-manipulation.html#cb165-1" tabindex="-1"></a><span class="fu">str_split</span>(x, <span class="st">&quot;[^aeiou]+&quot;</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb170"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb170-1"><a href="string-manipulation.html#cb170-1" tabindex="-1"></a><span class="fu">str_split</span>(x, <span class="st">&quot;[^aeiou]+&quot;</span>)</span></code></pre></div>
 <pre class="rout"><code>[[1]]
 [1] &quot;a&quot; &quot;e&quot;
 
@@ -1426,23 +1433,23 @@ apple peel</code></pre>
 
 [[10]]
 [1] &quot;&quot;   &quot;ue&quot; &quot;e&quot;  &quot;&quot;  </code></pre>
-<p>The regular expression <strong>“<code>[^aeiou]+</code>”</strong> matches any sequence of one or more characters that are not vowels. The <code>str_split()</code> function splits a string into pieces based on a specified pattern. In this case, the function will split each fruit name into multiple pieces (tokens) wherever <strong>a sequence of non-vowel characters</strong> is found. The resulting output is a <strong>list</strong> of character vectors, where each vector contains the pieces of the original string that were separated by the non-vowel characters.</p>
+<p>In this example, the regular expression <code>"[^aeiou]+"</code> matches any sequence of one or more non-vowel characters. When <code>str_split()</code> encounters a sequence of consonants, spaces, or punctuation, it breaks the string apart at that delimiter and removes the matched non-vowel characters. The function returns a <strong>list</strong> of character vectors, where each vector contains the remaining vowel sequences from each fruit name.</p>
 <div class="try">
-<p>Please note that in the above output produced by <code>str_split()</code> there are empty strings. Can you figure out why?</p>
+<p>Notice that several vectors in the <code>str_split()</code> output above begin or end with empty strings (<code>""</code>). Can you figure out why those appear?</p>
 </div>
 <hr />
-<p>This function is very useful for tokenization in text analytics, i.e., breaking a long string into smaller pieces.</p>
-<div class="sourceCode" id="cb167"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb167-1"><a href="string-manipulation.html#cb167-1" tabindex="-1"></a><span class="do">## five sentences</span></span>
-<span id="cb167-2"><a href="string-manipulation.html#cb167-2" tabindex="-1"></a>y <span class="ot">&lt;-</span> sentences <span class="sc">%&gt;%</span></span>
-<span id="cb167-3"><a href="string-manipulation.html#cb167-3" tabindex="-1"></a>    <span class="fu">head</span>(<span class="dv">5</span>)</span>
-<span id="cb167-4"><a href="string-manipulation.html#cb167-4" tabindex="-1"></a>y</span></code></pre></div>
+<p>In text analytics, <code>str_split()</code> is especially useful for basic tokenization—breaking sentences or documents into individual words:</p>
+<div class="sourceCode" id="cb172"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb172-1"><a href="string-manipulation.html#cb172-1" tabindex="-1"></a><span class="do">## Select the first five sentences</span></span>
+<span id="cb172-2"><a href="string-manipulation.html#cb172-2" tabindex="-1"></a>y <span class="ot">&lt;-</span> sentences <span class="sc">%&gt;%</span></span>
+<span id="cb172-3"><a href="string-manipulation.html#cb172-3" tabindex="-1"></a>    <span class="fu">head</span>(<span class="dv">5</span>)</span>
+<span id="cb172-4"><a href="string-manipulation.html#cb172-4" tabindex="-1"></a>y</span></code></pre></div>
 <pre class="rout"><code>[1] &quot;The birch canoe slid on the smooth planks.&quot; 
 [2] &quot;Glue the sheet to the dark blue background.&quot;
 [3] &quot;It&#39;s easy to tell the depth of a well.&quot;     
 [4] &quot;These days a chicken leg is a rare dish.&quot;   
 [5] &quot;Rice is often served in round bowls.&quot;       </code></pre>
-<div class="sourceCode" id="cb169"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb169-1"><a href="string-manipulation.html#cb169-1" tabindex="-1"></a><span class="do">## Break each sent into tokens based on any sequences of non-word characters</span></span>
-<span id="cb169-2"><a href="string-manipulation.html#cb169-2" tabindex="-1"></a><span class="fu">str_split</span>(<span class="at">string =</span> y, <span class="at">pattern =</span> <span class="st">&quot;[^</span><span class="sc">\\</span><span class="st">w]+&quot;</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb174"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb174-1"><a href="string-manipulation.html#cb174-1" tabindex="-1"></a><span class="do">## Tokenize each sentence by splitting on sequences of non-word characters</span></span>
+<span id="cb174-2"><a href="string-manipulation.html#cb174-2" tabindex="-1"></a><span class="fu">str_split</span>(<span class="at">string =</span> y, <span class="at">pattern =</span> <span class="st">&quot;[^</span><span class="sc">\\</span><span class="st">w]+&quot;</span>)</span></code></pre></div>
 <pre class="rout"><code>[[1]]
 [1] &quot;The&quot;    &quot;birch&quot;  &quot;canoe&quot;  &quot;slid&quot;   &quot;on&quot;     &quot;the&quot;    &quot;smooth&quot; &quot;planks&quot;
 [9] &quot;&quot;      
@@ -1462,12 +1469,12 @@ apple peel</code></pre>
 [[5]]
 [1] &quot;Rice&quot;   &quot;is&quot;     &quot;often&quot;  &quot;served&quot; &quot;in&quot;     &quot;round&quot;  &quot;bowls&quot;  &quot;&quot;      </code></pre>
 <div class="info">
-<p>Please note that the return of <code>str_split()</code> is a <code>list</code>. If you prefer a data frame as a return, you can use <code>str_split(..., simplify = TRUE)</code>:</p>
-<div class="sourceCode" id="cb171"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb171-1"><a href="string-manipulation.html#cb171-1" tabindex="-1"></a>fields <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">&quot;Name: Hadley&quot;</span>, <span class="st">&quot;Country: NZ&quot;</span>, <span class="st">&quot;Age: 35&quot;</span>)</span>
-<span id="cb171-2"><a href="string-manipulation.html#cb171-2" tabindex="-1"></a></span>
-<span id="cb171-3"><a href="string-manipulation.html#cb171-3" tabindex="-1"></a><span class="do">## Default list as return</span></span>
-<span id="cb171-4"><a href="string-manipulation.html#cb171-4" tabindex="-1"></a>fields <span class="sc">%&gt;%</span></span>
-<span id="cb171-5"><a href="string-manipulation.html#cb171-5" tabindex="-1"></a>    <span class="fu">str_split</span>(<span class="st">&quot;[^</span><span class="sc">\\</span><span class="st">w]+&quot;</span>)</span></code></pre></div>
+<p>By default, <code>str_split()</code> returns a <code>list</code> because different strings can split into different numbers of pieces. However, if each string splits into a predictable structure and you prefer a tabular output, setting <code>simplify = TRUE</code> returns a <strong>character matrix</strong> instead:</p>
+<div class="sourceCode" id="cb176"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb176-1"><a href="string-manipulation.html#cb176-1" tabindex="-1"></a>fields <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">&quot;Name: Hadley&quot;</span>, <span class="st">&quot;Country: NZ&quot;</span>, <span class="st">&quot;Age: 35&quot;</span>)</span>
+<span id="cb176-2"><a href="string-manipulation.html#cb176-2" tabindex="-1"></a></span>
+<span id="cb176-3"><a href="string-manipulation.html#cb176-3" tabindex="-1"></a><span class="do">## Default output: a list of character vectors</span></span>
+<span id="cb176-4"><a href="string-manipulation.html#cb176-4" tabindex="-1"></a>fields <span class="sc">%&gt;%</span></span>
+<span id="cb176-5"><a href="string-manipulation.html#cb176-5" tabindex="-1"></a>    <span class="fu">str_split</span>(<span class="st">&quot;[^</span><span class="sc">\\</span><span class="st">w]+&quot;</span>)</span></code></pre></div>
 <pre class="rout"><code>[[1]]
 [1] &quot;Name&quot;   &quot;Hadley&quot;
 
@@ -1476,9 +1483,9 @@ apple peel</code></pre>
 
 [[3]]
 [1] &quot;Age&quot; &quot;35&quot; </code></pre>
-<div class="sourceCode" id="cb173"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb173-1"><a href="string-manipulation.html#cb173-1" tabindex="-1"></a><span class="do">## Data frame as return</span></span>
-<span id="cb173-2"><a href="string-manipulation.html#cb173-2" tabindex="-1"></a>fields <span class="sc">%&gt;%</span></span>
-<span id="cb173-3"><a href="string-manipulation.html#cb173-3" tabindex="-1"></a>    <span class="fu">str_split</span>(<span class="st">&quot;[^</span><span class="sc">\\</span><span class="st">w]+&quot;</span>, <span class="at">simplify =</span> <span class="cn">TRUE</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb178"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb178-1"><a href="string-manipulation.html#cb178-1" tabindex="-1"></a><span class="do">## Simplified output: a character matrix</span></span>
+<span id="cb178-2"><a href="string-manipulation.html#cb178-2" tabindex="-1"></a>fields <span class="sc">%&gt;%</span></span>
+<span id="cb178-3"><a href="string-manipulation.html#cb178-3" tabindex="-1"></a>    <span class="fu">str_split</span>(<span class="st">&quot;[^</span><span class="sc">\\</span><span class="st">w]+&quot;</span>, <span class="at">simplify =</span> <span class="cn">TRUE</span>)</span></code></pre></div>
 <pre class="rout"><code>     [,1]      [,2]    
 [1,] &quot;Name&quot;    &quot;Hadley&quot;
 [2,] &quot;Country&quot; &quot;NZ&quot;    
@@ -1487,18 +1494,18 @@ apple peel</code></pre>
 <hr />
 <div class="exercise">
 <p><span id="exr:unlabeled-div-6" class="exercise"><strong>Exercise 9.6  </strong></span>Convert American dates <code>American.dates</code> to British dates using <code>str_replace_all()</code>. Please note that in your output, you need to preserve the original delimiters for each date.</p>
-<div class="sourceCode" id="cb175"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb175-1"><a href="string-manipulation.html#cb175-1" tabindex="-1"></a>American.dates <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">&quot;7/31/1976&quot;</span>, <span class="st">&quot;02.15.1970&quot;</span>, <span class="st">&quot;11-31-1986&quot;</span>, <span class="st">&quot;04/01.2020&quot;</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb180"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb180-1"><a href="string-manipulation.html#cb180-1" tabindex="-1"></a>American.dates <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">&quot;7/31/1976&quot;</span>, <span class="st">&quot;02.15.1970&quot;</span>, <span class="st">&quot;11-31-1986&quot;</span>, <span class="st">&quot;04/01.2020&quot;</span>)</span></code></pre></div>
 <pre class="rout"><code>[1] &quot;31/7/1976&quot;  &quot;15.02.1970&quot; &quot;31-11-1986&quot; &quot;01/04.2020&quot;</code></pre>
 </div>
 <div class="exercise">
 <p><span id="exr:unlabeled-div-7" class="exercise"><strong>Exercise 9.7  </strong></span>Please use the default <code>sentences</code> vector as your input and find all patterns of “any BE verbs + words ending with ‘en’ or ‘ed’”. Please extract these matches from the sentences and your result should be a vector of these matches, as shown below.</p>
-<div class="sourceCode" id="cb177"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb177-1"><a href="string-manipulation.html#cb177-1" tabindex="-1"></a>sentences[<span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>]</span></code></pre></div>
+<div class="sourceCode" id="cb182"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb182-1"><a href="string-manipulation.html#cb182-1" tabindex="-1"></a>sentences[<span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>]</span></code></pre></div>
 <pre class="rout"><code>[1] &quot;The birch canoe slid on the smooth planks.&quot; 
 [2] &quot;Glue the sheet to the dark blue background.&quot;
 [3] &quot;It&#39;s easy to tell the depth of a well.&quot;     
 [4] &quot;These days a chicken leg is a rare dish.&quot;   
 [5] &quot;Rice is often served in round bowls.&quot;       </code></pre>
-<div class="sourceCode" id="cb179"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb179-1"><a href="string-manipulation.html#cb179-1" tabindex="-1"></a><span class="fu">length</span>(sentences)</span></code></pre></div>
+<div class="sourceCode" id="cb184"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb184-1"><a href="string-manipulation.html#cb184-1" tabindex="-1"></a><span class="fu">length</span>(sentences)</span></code></pre></div>
 <pre class="rout"><code>[1] 720</code></pre>
 <pre class="rout"><code> [1] &quot;is often&quot;      &quot;were fed&quot;      &quot;is used&quot;       &quot;was cooked&quot;   
  [5] &quot;was seized&quot;    &quot;is used&quot;       &quot;be seen&quot;       &quot;was spattered&quot;
@@ -1542,7 +1549,7 @@ apple peel</code></pre>
 </div>
 <div class="exercise">
 <p><span id="exr:unlabeled-div-8" class="exercise"><strong>Exercise 9.8  </strong></span>Please create a regular expression to extract all word tokens of the sentences from the vector <code>x</code>, which is defined as follows.</p>
-<div class="sourceCode" id="cb183"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb183-1"><a href="string-manipulation.html#cb183-1" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">&quot;It&#39;s a three-legged chair.&quot;</span>, <span class="st">&quot;The book (you read) was quite boring!&quot;</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb188"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb188-1"><a href="string-manipulation.html#cb188-1" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">&quot;It&#39;s a three-legged chair.&quot;</span>, <span class="st">&quot;The book (you read) was quite boring!&quot;</span>)</span></code></pre></div>
 <p>The returned object is a <code>list</code>, including the word vectors of each text in <code>x</code>.</p>
 <pre class="rout"><code>[[1]]
 [1] &quot;It&#39;s&quot;         &quot;a&quot;            &quot;three-legged&quot; &quot;char&quot;        
@@ -1579,7 +1586,7 @@ apple peel</code></pre>
 </div>
 <div class="exercise">
 <p><span id="exr:unlabeled-div-10" class="exercise"><strong>Exercise 9.10  </strong></span>Please extract all the word tokens that are tagged as NOUNS from the following text using a self-defined regular expressions. NOUNS are defined as words with parts-of-speech tags starting with <strong>N</strong>.</p>
-<div class="sourceCode" id="cb187"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb187-1"><a href="string-manipulation.html#cb187-1" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="st">&quot;中央(Nc)　流行(VH)　疫情(Na)　指揮(VC)　中心(Nc)　醫療(VC)　應變組(Nc)　副組長(Na)　羅一鈞(Nb)　今天(Nd)　說明(VE)　，(COMMACATEGORY)　截至(P)　12月(Nd)　1日(Nd)　全球(Nc)　累計(VJ)　至少(Da)　27(Neu)　國(Nc)　、(PAUSECATEGORY)　共有(VJ)　370(Neu)　例(Na)　確診(VA)　感染(VJ)　Omicron(FW)　變異株(Na)　，(COMMACATEGORY)　多(D)　來自(VJ)　南非(Nc)　或(Caa)　具(VJ)　非洲(Nc)　國家(Na)　旅遊史(Na)　。(PERIODCATEGORY)&quot;</span></span></code></pre></div>
+<div class="sourceCode" id="cb192"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb192-1"><a href="string-manipulation.html#cb192-1" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="st">&quot;中央(Nc)　流行(VH)　疫情(Na)　指揮(VC)　中心(Nc)　醫療(VC)　應變組(Nc)　副組長(Na)　羅一鈞(Nb)　今天(Nd)　說明(VE)　，(COMMACATEGORY)　截至(P)　12月(Nd)　1日(Nd)　全球(Nc)　累計(VJ)　至少(Da)　27(Neu)　國(Nc)　、(PAUSECATEGORY)　共有(VJ)　370(Neu)　例(Na)　確診(VA)　感染(VJ)　Omicron(FW)　變異株(Na)　，(COMMACATEGORY)　多(D)　來自(VJ)　南非(Nc)　或(Caa)　具(VJ)　非洲(Nc)　國家(Na)　旅遊史(Na)　。(PERIODCATEGORY)&quot;</span></span></code></pre></div>
 <pre class="rout"><code>[[1]]
  [1] &quot;中央(Nc)&quot;   &quot;疫情(Na)&quot;   &quot;中心(Nc)&quot;   &quot;應變組(Nc)&quot; &quot;副組長(Na)&quot;
  [6] &quot;羅一鈞(Nb)&quot; &quot;今天(Nd)&quot;   &quot;12月(Nd)&quot;   &quot;1日(Nd)&quot;    &quot;全球(Nc)&quot;  
@@ -1588,7 +1595,7 @@ apple peel</code></pre>
 </div>
 <div class="exercise">
 <p><span id="exr:unlabeled-div-11" class="exercise"><strong>Exercise 9.11  </strong></span>Please use the same Chinese texts as the input. Please use <code>str_replace_all()</code> along with a self-defined regular expression to remove all part-of-speech tags in the original texts.</p>
-<div class="sourceCode" id="cb189"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb189-1"><a href="string-manipulation.html#cb189-1" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="st">&quot;中央(Nc)　流行(VH)　疫情(Na)　指揮(VC)　中心(Nc)　醫療(VC)　應變組(Nc)　副組長(Na)　羅一鈞(Nb)　今天(Nd)　說明(VE)　，(COMMACATEGORY)　截至(P)　12月(Nd)　1日(Nd)　全球(Nc)　累計(VJ)　至少(Da)　27(Neu)　國(Nc)　、(PAUSECATEGORY)　共有(VJ)　370(Neu)　例(Na)　確診(VA)　感染(VJ)　Omicron(FW)　變異株(Na)　，(COMMACATEGORY)　多(D)　來自(VJ)　南非(Nc)　或(Caa)　具(VJ)　非洲(Nc)　國家(Na)　旅遊史(Na)　。(PERIODCATEGORY)&quot;</span></span></code></pre></div>
+<div class="sourceCode" id="cb194"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb194-1"><a href="string-manipulation.html#cb194-1" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="st">&quot;中央(Nc)　流行(VH)　疫情(Na)　指揮(VC)　中心(Nc)　醫療(VC)　應變組(Nc)　副組長(Na)　羅一鈞(Nb)　今天(Nd)　說明(VE)　，(COMMACATEGORY)　截至(P)　12月(Nd)　1日(Nd)　全球(Nc)　累計(VJ)　至少(Da)　27(Neu)　國(Nc)　、(PAUSECATEGORY)　共有(VJ)　370(Neu)　例(Na)　確診(VA)　感染(VJ)　Omicron(FW)　變異株(Na)　，(COMMACATEGORY)　多(D)　來自(VJ)　南非(Nc)　或(Caa)　具(VJ)　非洲(Nc)　國家(Na)　旅遊史(Na)　。(PERIODCATEGORY)&quot;</span></span></code></pre></div>
 <pre class="rout"><code>[1] &quot;中央　流行　疫情　指揮　中心　醫療　應變組　副組長　羅一鈞　今天　說明　，　截至　12月　1日　全球　累計　至少　27　國　、　共有　370　例　確診　感染　Omicron　變異株　，　多　來自　南非　或　具　非洲　國家　旅遊史　。&quot;</code></pre>
 </div>
 <hr />
@@ -1598,66 +1605,64 @@ apple peel</code></pre>
 <h2><span class="header-section-number">9.5</span> Advanced Pattern Matching<a href="string-manipulation.html#advanced-pattern-matching" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <div id="lookahead-assertion" class="section level3 unnumbered hasAnchor">
 <h3>Lookahead Assertion<a href="string-manipulation.html#lookahead-assertion" class="anchor-section" aria-label="Anchor link to header"></a></h3>
-<p>The regular expressions we have covered so far are designed to match patterns within an input string, and as a result, they will <strong>consume</strong> the input string during the pattern matching process.</p>
+<p>All the regular expressions we have covered so far <strong>consume</strong> the characters they match during processing.</p>
 <div class="info">
-<p>In regular expression matching, <strong>consuming characters</strong> refers to the process where the regular expression engine reads and matches characters in the input string. When a regular expression is applied to a string, the pattern matching engine moves through the string character by character, trying to find a match for the pattern. As the matching progresses, the engine consumes the characters in the input string that it has already matched.</p>
-<p>It is important to note that once the engine has consumed a character in the input string, it cannot be reused for a subsequent match. This means that the same character cannot be part of two overlapping matches.</p>
+<p>In regular expression matching, <strong>consuming characters</strong> means the regex engine reads and claims characters in the input string as part of the match. As the engine scans from left to right, any character included in a match is marked as used and cannot be matched again by subsequent steps, nor can it be preserved separately during a simple replacement.</p>
 </div>
-<p>To help explain this concept, let’s look at a simple example. If we want to find the word <code>Windows</code> in a string <strong>only when</strong> it is followed by <code>"95, 98, NT, 2000"</code>, we may use the regular expression “<code>Windows(95|98|NT|2000)</code>”:</p>
-<div class="sourceCode" id="cb191"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb191-1"><a href="string-manipulation.html#cb191-1" tabindex="-1"></a>win <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">&quot;Windows2000&quot;</span>, <span class="st">&quot;Windows&quot;</span>, <span class="st">&quot;WindowsNT&quot;</span>, <span class="st">&quot;Windows7&quot;</span>, <span class="st">&quot;Windows10&quot;</span>)</span>
-<span id="cb191-2"><a href="string-manipulation.html#cb191-2" tabindex="-1"></a><span class="fu">str_view</span>(win, <span class="st">&quot;Windows(95|98|NT|2000)&quot;</span>)</span></code></pre></div>
+<p>To see why this matters, suppose we want to find the word <code>Windows</code> <strong>only when</strong> it is immediately followed by <code>"95"</code>, <code>"98"</code>, <code>"NT"</code>, or <code>"2000"</code>. A standard approach uses <code>"Windows(95|98|NT|2000)"</code>:</p>
+<div class="sourceCode" id="cb196"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb196-1"><a href="string-manipulation.html#cb196-1" tabindex="-1"></a>win <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">&quot;Windows2000&quot;</span>, <span class="st">&quot;Windows&quot;</span>, <span class="st">&quot;WindowsNT&quot;</span>, <span class="st">&quot;Windows7&quot;</span>, <span class="st">&quot;Windows10&quot;</span>)</span>
+<span id="cb196-2"><a href="string-manipulation.html#cb196-2" tabindex="-1"></a><span class="fu">str_view</span>(win, <span class="st">&quot;Windows(95|98|NT|2000)&quot;</span>)</span></code></pre></div>
 <pre class="rout"><code>[1] │ &lt;Windows2000&gt;
 [3] │ &lt;WindowsNT&gt;</code></pre>
-<p>The regular expression in the above example matches “Windows” followed by any of the specified version numbers. However, it will also consume the version number, resulting in matches that include irrelevant characters such as “Windows<strong>2000</strong>” or “Windows<strong>NT</strong>”.</p>
+<p>While this pattern correctly identifies the target strings, it also <strong>consumes</strong> the version numbers, returning <code>"Windows2000"</code> and <code>"WindowsNT"</code> as the full matches rather than <code>"Windows"</code> alone.</p>
 <hr />
-<p>This can be a problem when we need to replace the matched pattern with a different string. That is, it can be problematic when we need to replace the word “Windows” with “OldSystem” but only when “Windows” is followed by <code>"95, 98, NT, 2000"</code>:</p>
-<div class="sourceCode" id="cb193"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb193-1"><a href="string-manipulation.html#cb193-1" tabindex="-1"></a><span class="fu">str_replace</span>(win, <span class="at">pattern =</span> <span class="st">&quot;Windows(95|98|NT|2000)&quot;</span>, <span class="at">replacement =</span> <span class="st">&quot;OldSystem&quot;</span>)</span></code></pre></div>
+<p>This creates a problem if we want to replace <code>"Windows"</code> with <code>"OldSystem"</code> while keeping the original version number intact:</p>
+<div class="sourceCode" id="cb198"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb198-1"><a href="string-manipulation.html#cb198-1" tabindex="-1"></a><span class="fu">str_replace</span>(win, <span class="at">pattern =</span> <span class="st">&quot;Windows(95|98|NT|2000)&quot;</span>, <span class="at">replacement =</span> <span class="st">&quot;OldSystem&quot;</span>)</span></code></pre></div>
 <pre class="rout"><code>[1] &quot;OldSystem&quot; &quot;Windows&quot;   &quot;OldSystem&quot; &quot;Windows7&quot;  &quot;Windows10&quot;</code></pre>
-<p>Now you see the problem? Not only “Windows” was replaced, but also the entire string. This is not what we have expected to get. Instead, we would expect something like:</p>
+<p>Because the version number was consumed as part of the match, <code>str_replace()</code> overwrites the entire string instead of producing the desired output below:</p>
 <pre class="rout"><code>[1] &quot;OldSystem2000&quot; &quot;Windows&quot;       &quot;OldSystemNT&quot;   &quot;Windows7&quot;     
 [5] &quot;Windows10&quot;    </code></pre>
 <hr />
-<p>To solve this problem, we can use the <strong>lookahead</strong> assertion in regular expression.</p>
+<p>To check what follows a pattern without consuming those characters, we use <strong>lookahead assertions</strong>:</p>
 <ul>
-<li><code>PATTERN(?=...)</code>: This <strong>positive</strong> lookahead assertion is used to match a <code>PATTERN</code> only when it is followed by the specified lookahead pattern <code>(?=...)</code>.</li>
-<li><code>PATTERN(?!...)</code>: This <strong>negative</strong> lookahead assertion is used to match a <code>PATTERN</code> only when it is NOT followed by the specified lookahead pattern <code>(?!...)</code>.</li>
+<li><code>PATTERN(?=...)</code>: <strong>Positive lookahead</strong> matches <code>PATTERN</code> only if it is immediately followed by <code>...</code>.</li>
+<li><code>PATTERN(?!...)</code>: <strong>Negative lookahead</strong> matches <code>PATTERN</code> only if it is <em>not</em> immediately followed by <code>...</code>.</li>
 </ul>
-<p>The key is that the lookahead assertion does not consume characters in the match processing.</p>
-<div class="sourceCode" id="cb196"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb196-1"><a href="string-manipulation.html#cb196-1" tabindex="-1"></a><span class="fu">str_view</span>(win, <span class="st">&quot;Windows(?=95|98|NT|2000)&quot;</span>)</span></code></pre></div>
+<p>Lookaheads act as zero-width checks—they inspect the upcoming characters without adding them to the final match.</p>
+<div class="sourceCode" id="cb201"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb201-1"><a href="string-manipulation.html#cb201-1" tabindex="-1"></a><span class="fu">str_view</span>(win, <span class="st">&quot;Windows(?=95|98|NT|2000)&quot;</span>)</span></code></pre></div>
 <pre class="rout"><code>[1] │ &lt;Windows&gt;2000
 [3] │ &lt;Windows&gt;NT</code></pre>
-<p>In the above regular expression, the <code>(?=95|98|NT|2000)</code> is a <strong>positive lookahead assertion</strong>. The entire regular expression is used to match the string <code>Windows</code> only when it is followed by the specified lookhead pattern (i.e., any of the following strings, “95”, “98”, “NT”, “2000”), but it does not consume the characters in the lookahead assertion.</p>
-<p>This way, when we replace the matched pattern with a different string, we only replace the “Windows” part and leave the version number unchanged.</p>
-<div class="sourceCode" id="cb198"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb198-1"><a href="string-manipulation.html#cb198-1" tabindex="-1"></a><span class="fu">str_replace</span>(<span class="at">string =</span> win, <span class="at">pattern =</span> <span class="st">&quot;Windows(?=95|98|NT|2000)&quot;</span>, <span class="at">replacement =</span> <span class="st">&quot;OldSystem&quot;</span>)</span></code></pre></div>
+<p>In this expression, <code>(?=95|98|NT|2000)</code> verifies that <code>"Windows"</code> is followed by one of the four legacy versions, without consuming the version number itself. As a result, <code>str_replace()</code> swaps out only <code>"Windows"</code> and leaves the version number untouched:</p>
+<div class="sourceCode" id="cb203"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb203-1"><a href="string-manipulation.html#cb203-1" tabindex="-1"></a><span class="fu">str_replace</span>(<span class="at">string =</span> win, <span class="at">pattern =</span> <span class="st">&quot;Windows(?=95|98|NT|2000)&quot;</span>, <span class="at">replacement =</span> <span class="st">&quot;OldSystem&quot;</span>)</span></code></pre></div>
 <pre class="rout"><code>[1] &quot;OldSystem2000&quot; &quot;Windows&quot;       &quot;OldSystemNT&quot;   &quot;Windows7&quot;     
 [5] &quot;Windows10&quot;    </code></pre>
 <hr />
-<p>Similarly, we can use a <strong>negative lookahead assertion</strong> as well:</p>
-<div class="sourceCode" id="cb200"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb200-1"><a href="string-manipulation.html#cb200-1" tabindex="-1"></a><span class="fu">str_view</span>(win, <span class="st">&quot;Windows(?!7|10)&quot;</span>)</span></code></pre></div>
+<p>We can apply the exact same logic in reverse using a <strong>negative lookahead assertion</strong> (<code>(?!...)</code>) to match <code>"Windows"</code> only when it is <em>not</em> followed by <code>"7"</code> or <code>"10"</code>:</p>
+<div class="sourceCode" id="cb205"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb205-1"><a href="string-manipulation.html#cb205-1" tabindex="-1"></a><span class="fu">str_view</span>(win, <span class="st">&quot;Windows(?!7|10)&quot;</span>)</span></code></pre></div>
 <pre class="rout"><code>[1] │ &lt;Windows&gt;2000
 [2] │ &lt;Windows&gt;
 [3] │ &lt;Windows&gt;NT</code></pre>
-<div class="sourceCode" id="cb202"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb202-1"><a href="string-manipulation.html#cb202-1" tabindex="-1"></a><span class="fu">str_replace</span>(<span class="at">string =</span> win, <span class="at">pattern =</span> <span class="st">&quot;Windows(?!7|10)&quot;</span>, <span class="at">replacement =</span> <span class="st">&quot;NewSystem&quot;</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb207"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb207-1"><a href="string-manipulation.html#cb207-1" tabindex="-1"></a><span class="fu">str_replace</span>(<span class="at">string =</span> win, <span class="at">pattern =</span> <span class="st">&quot;Windows(?!7|10)&quot;</span>, <span class="at">replacement =</span> <span class="st">&quot;NewSystem&quot;</span>)</span></code></pre></div>
 <pre class="rout"><code>[1] &quot;NewSystem2000&quot; &quot;NewSystem&quot;     &quot;NewSystemNT&quot;   &quot;Windows7&quot;     
 [5] &quot;Windows10&quot;    </code></pre>
 </div>
 <div id="look-behind-assertion" class="section level3 unnumbered hasAnchor">
 <h3>Look-behind Assertion<a href="string-manipulation.html#look-behind-assertion" class="anchor-section" aria-label="Anchor link to header"></a></h3>
-<p>In addition to lookahead assertion, we can also specify <strong>look-behind</strong> assertions:</p>
+<p>In addition to lookaheads, regular expressions support <strong>lookbehind assertions</strong>, which check what precedes a pattern without consuming those characters:</p>
 <ul>
-<li><code>(?&lt;=...)PATTERN</code>: This <strong>positive</strong> look-behind assertion can be used to match a <code>PATTERN</code> only when it is preceded by the specified look-behind pattern <code>(?&lt;=...)</code>.</li>
-<li><code>(?&lt;!...)PATTERN</code>: This <strong>negative</strong> look-behind assertion can be used to match a <code>PATTERN</code> only when it is NOT preceded by the specified look-behind pattern <code>(?&lt;=...)</code>.</li>
+<li><code>(?&lt;=...)PATTERN</code>: <strong>Positive lookbehind</strong> matches <code>PATTERN</code> only when it is immediately preceded by <code>...</code>.</li>
+<li><code>(?&lt;!...)PATTERN</code>: <strong>Negative lookbehind</strong> matches <code>PATTERN</code> only when it is <em>not</em> immediately preceded by <code>...</code>.</li>
 </ul>
-<p>Let’s look at a simple example:</p>
-<div class="sourceCode" id="cb204"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb204-1"><a href="string-manipulation.html#cb204-1" tabindex="-1"></a>dollars <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">&quot;NT$200&quot;</span>, <span class="st">&quot;US$200&quot;</span>, <span class="st">&quot;EURO$200&quot;</span>, <span class="st">&quot;POUND$200&quot;</span>, <span class="st">&quot;$200&quot;</span>)</span>
-<span id="cb204-2"><a href="string-manipulation.html#cb204-2" tabindex="-1"></a><span class="fu">str_replace_all</span>(dollars, <span class="st">&quot;(?&lt;=NT|US)</span><span class="sc">\\</span><span class="st">$200&quot;</span>, <span class="st">&quot;****&quot;</span>)</span></code></pre></div>
+<p>Just like lookaheads, lookbehinds act as zero-width checks—they inspect the preceding text without including it in the returned match or replacement.</p>
+<div class="sourceCode" id="cb209"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb209-1"><a href="string-manipulation.html#cb209-1" tabindex="-1"></a>dollars <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">&quot;NT$200&quot;</span>, <span class="st">&quot;US$200&quot;</span>, <span class="st">&quot;EURO$200&quot;</span>, <span class="st">&quot;POUND$200&quot;</span>, <span class="st">&quot;$200&quot;</span>)</span>
+<span id="cb209-2"><a href="string-manipulation.html#cb209-2" tabindex="-1"></a><span class="fu">str_replace_all</span>(dollars, <span class="st">&quot;(?&lt;=NT|US)</span><span class="sc">\\</span><span class="st">$200&quot;</span>, <span class="st">&quot;****&quot;</span>)</span></code></pre></div>
 <pre class="rout"><code>[1] &quot;NT****&quot;    &quot;US****&quot;    &quot;EURO$200&quot;  &quot;POUND$200&quot; &quot;$200&quot;     </code></pre>
-<p>In the above example, we replace the dollar numbers “$200” with “****” only when they are preceded by “NT” or “US”. Below is an example of negative look-behind assertion.</p>
-<div class="sourceCode" id="cb206"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb206-1"><a href="string-manipulation.html#cb206-1" tabindex="-1"></a>dollars <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">&quot;NT$200&quot;</span>, <span class="st">&quot;US$200&quot;</span>, <span class="st">&quot;EURO$200&quot;</span>, <span class="st">&quot;POUND$200&quot;</span>, <span class="st">&quot;$200&quot;</span>)</span>
-<span id="cb206-2"><a href="string-manipulation.html#cb206-2" tabindex="-1"></a><span class="fu">str_replace_all</span>(dollars, <span class="st">&quot;(?&lt;!NT|US)</span><span class="sc">\\</span><span class="st">$200&quot;</span>, <span class="st">&quot;****&quot;</span>)</span></code></pre></div>
+<p>In this example, <code>str_replace_all()</code> masks <code>"$200"</code> with <code>"****"</code> <strong>only when</strong> it is immediately preceded by <code>"NT"</code> or <code>"US"</code>, leaving the currency prefixes intact. Conversely, we can use a <strong>negative lookbehind</strong> (<code>(?&lt;!...)</code>) to mask <code>"$200"</code> only when it is <em>not</em> preceded by <code>"NT"</code> or <code>"US"</code>:</p>
+<div class="sourceCode" id="cb211"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb211-1"><a href="string-manipulation.html#cb211-1" tabindex="-1"></a>dollars <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">&quot;NT$200&quot;</span>, <span class="st">&quot;US$200&quot;</span>, <span class="st">&quot;EURO$200&quot;</span>, <span class="st">&quot;POUND$200&quot;</span>, <span class="st">&quot;$200&quot;</span>)</span>
+<span id="cb211-2"><a href="string-manipulation.html#cb211-2" tabindex="-1"></a><span class="fu">str_replace_all</span>(dollars, <span class="st">&quot;(?&lt;!NT|US)</span><span class="sc">\\</span><span class="st">$200&quot;</span>, <span class="st">&quot;****&quot;</span>)</span></code></pre></div>
 <pre class="rout"><code>[1] &quot;NT$200&quot;    &quot;US$200&quot;    &quot;EURO****&quot;  &quot;POUND****&quot; &quot;****&quot;     </code></pre>
 <div class="try">
-<p>Do you know why in the above regular expressions we have to include “\” before the dollar sign “$”?</p>
+<p>Why do the regular expressions above require a double backslash (<code>\\</code>) before the dollar sign (<code>$</code>)?</p>
 </div>
 <hr />
 <div class="exercise">
@@ -1668,7 +1673,7 @@ apple peel</code></pre>
 <ul>
 <li>dataset</li>
 </ul>
-<div class="sourceCode" id="cb208"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb208-1"><a href="string-manipulation.html#cb208-1" tabindex="-1"></a>fruit[<span class="dv">1</span><span class="sc">:</span><span class="dv">10</span>]</span></code></pre></div>
+<div class="sourceCode" id="cb213"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb213-1"><a href="string-manipulation.html#cb213-1" tabindex="-1"></a>fruit[<span class="dv">1</span><span class="sc">:</span><span class="dv">10</span>]</span></code></pre></div>
 <pre class="rout"><code> [1] &quot;apple&quot;        &quot;apricot&quot;      &quot;avocado&quot;      &quot;banana&quot;       &quot;bell pepper&quot; 
  [6] &quot;bilberry&quot;     &quot;blackberry&quot;   &quot;blackcurrant&quot; &quot;blood orange&quot; &quot;blueberry&quot;   </code></pre>
 <ul>
@@ -1697,7 +1702,7 @@ apple peel</code></pre>
 <ul>
 <li>dataset</li>
 </ul>
-<div class="sourceCode" id="cb212"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb212-1"><a href="string-manipulation.html#cb212-1" tabindex="-1"></a>fruit[<span class="dv">1</span><span class="sc">:</span><span class="dv">10</span>]</span></code></pre></div>
+<div class="sourceCode" id="cb217"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb217-1"><a href="string-manipulation.html#cb217-1" tabindex="-1"></a>fruit[<span class="dv">1</span><span class="sc">:</span><span class="dv">10</span>]</span></code></pre></div>
 <pre class="rout"><code> [1] &quot;apple&quot;        &quot;apricot&quot;      &quot;avocado&quot;      &quot;banana&quot;       &quot;bell pepper&quot; 
  [6] &quot;bilberry&quot;     &quot;blackberry&quot;   &quot;blackcurrant&quot; &quot;blood orange&quot; &quot;blueberry&quot;   </code></pre>
 <ul>
@@ -1723,31 +1728,26 @@ apple peel</code></pre>
 </div>
 <div id="recap" class="section level2 hasAnchor" number="9.6">
 <h2><span class="header-section-number">9.6</span> Recap<a href="string-manipulation.html#recap" class="anchor-section" aria-label="Anchor link to header"></a></h2>
-<p>To summarize, when creating a regular expression, you may consider the following questions:</p>
+<p><img src="images/three_step_regex.png" alt="" width="100%" /></p>
+<p>When designing a regular expression, break the problem down by asking yourself three core questions:</p>
 <ol style="list-style-type: decimal">
-<li>For each character in the match, is it a literal character or does it belong to a limited character class?</li>
+<li><strong>What characters can appear at each position?</strong></li>
 </ol>
 <ul>
-<li>You can use <strong>character sets and classes</strong> to match specific characters or ranges of characters.</li>
+<li>Determine whether a position requires an exact <strong>literal character</strong> (such as <code>"a"</code> or <code>"-"</code>) or any character from a <strong>limited set</strong> (such as any digit or vowel). Use <strong>character sets and classes</strong> (like <code>[0-9]</code> or <code>\w</code>) whenever multiple characters are acceptable at that spot.</li>
 </ul>
 <ol start="2" style="list-style-type: decimal">
-<li>Is the pattern you are matching a fixed size or variable size?</li>
+<li><strong>Is the pattern fixed in length or variable in length?</strong></li>
 </ol>
 <ul>
-<li>You can use <strong>quantifiers</strong> to indicate how many times a character or group of characters can appear in the match.</li>
+<li>Check whether the target sequence always has an exact number of characters or can vary in length. Use <strong>quantifiers</strong> (such as <code>+</code>, <code>*</code>, <code>?</code>, or <code>{n,m}</code>) to specify how many times a character or group may repeat.</li>
 </ul>
 <ol start="3" style="list-style-type: decimal">
-<li>Are there any repeated characters in your match that you want to capture and refer to later?</li>
+<li><strong>Do earlier characters need to be remembered or reused?</strong></li>
 </ol>
 <ul>
-<li>You can use <strong>capture groups</strong> and <strong>back-references</strong> to reference a previously matched group in your expression.</li>
+<li>Check whether the pattern relies on internal repetition (like matching identical adjacent letters) or requires extracting sub-parts of the match. Use <strong>capture groups</strong> <code>()</code> and <strong>back-references</strong> (such as <code>\1</code>) whenever the engine needs to store and reference a previously matched sequence.</li>
 </ul>
-<p>Therefore, three important steps:</p>
-<ol style="list-style-type: decimal">
-<li>Determine if each character in the match is a literal character/string or falls into a limited character class. This will help you decide if you need to use a character set/class.</li>
-<li>Determine if the potential match is a fixed size or a variable size. This will help you decide if you need to use quantifiers.</li>
-<li>Determine if there are any repeated characters in the match. This will help you decide if you need to use capture groups and back-references.</li>
-</ol>
 </div>
 <div id="more-practices" class="section level2 hasAnchor" number="9.7">
 <h2><span class="header-section-number">9.7</span> More Practices<a href="string-manipulation.html#more-practices" class="anchor-section" aria-label="Anchor link to header"></a></h2>
@@ -1766,8 +1766,8 @@ apple peel</code></pre>
 <div class="try">
 <p>If we have a data frame like <code>dt</code> below, how do we extract only the numbers of the weeks from the <code>y</code> column, and add this information to a new column, <code>z</code>?</p>
 <p>Original data frame:</p>
-<div class="sourceCode" id="cb216"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb216-1"><a href="string-manipulation.html#cb216-1" tabindex="-1"></a>df <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">x =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>, <span class="at">y =</span> <span class="fu">c</span>(<span class="st">&quot;wk 3&quot;</span>, <span class="st">&quot;week-1&quot;</span>, <span class="st">&quot;7&quot;</span>, <span class="st">&quot;w#9&quot;</span>))</span>
-<span id="cb216-2"><a href="string-manipulation.html#cb216-2" tabindex="-1"></a>df</span></code></pre></div>
+<div class="sourceCode" id="cb221"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb221-1"><a href="string-manipulation.html#cb221-1" tabindex="-1"></a>df <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">x =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>, <span class="at">y =</span> <span class="fu">c</span>(<span class="st">&quot;wk 3&quot;</span>, <span class="st">&quot;week-1&quot;</span>, <span class="st">&quot;7&quot;</span>, <span class="st">&quot;w#9&quot;</span>))</span>
+<span id="cb221-2"><a href="string-manipulation.html#cb221-2" tabindex="-1"></a>df</span></code></pre></div>
 <div data-pagedtable="false">
 <script data-pagedtable-source type="application/json">
 {"columns":[{"label":["x"],"name":[1],"type":["int"],"align":["right"]},{"label":["y"],"name":[2],"type":["chr"],"align":["left"]}],"data":[{"1":"1","2":"wk 3"},{"1":"2","2":"week-1"},{"1":"3","2":"7"},{"1":"4","2":"w#9"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
@@ -1793,8 +1793,8 @@ apple peel</code></pre>
 </ul>
 <p>Vowels are defined as <code>[aeiou]</code>.</p>
 <hr />
-<div class="sourceCode" id="cb217"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb217-1"><a href="string-manipulation.html#cb217-1" tabindex="-1"></a>df <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">WORD =</span> fruit[<span class="dv">1</span><span class="sc">:</span><span class="dv">10</span>])</span>
-<span id="cb217-2"><a href="string-manipulation.html#cb217-2" tabindex="-1"></a>df</span></code></pre></div>
+<div class="sourceCode" id="cb222"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb222-1"><a href="string-manipulation.html#cb222-1" tabindex="-1"></a>df <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">WORD =</span> fruit[<span class="dv">1</span><span class="sc">:</span><span class="dv">10</span>])</span>
+<span id="cb222-2"><a href="string-manipulation.html#cb222-2" tabindex="-1"></a>df</span></code></pre></div>
 <div data-pagedtable="false">
 <script data-pagedtable-source type="application/json">
 {"columns":[{"label":["WORD"],"name":[1],"type":["chr"],"align":["left"]}],"data":[{"1":"apple"},{"1":"apricot"},{"1":"avocado"},{"1":"banana"},{"1":"bell pepper"},{"1":"bilberry"},{"1":"blackberry"},{"1":"blackcurrant"},{"1":"blood orange"},{"1":"blueberry"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
@@ -1812,8 +1812,8 @@ apple peel</code></pre>
 <div class="try">
 <p>How to separate the English and Chinese strings in <code>x</code> column and create two new columns, <code>EN</code>, <code>CH</code>?</p>
 <p>Original data frame:</p>
-<div class="sourceCode" id="cb218"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb218-1"><a href="string-manipulation.html#cb218-1" tabindex="-1"></a>df <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">x =</span> <span class="fu">c</span>(<span class="st">&quot;I我&quot;</span>, <span class="st">&quot;love愛&quot;</span>, <span class="st">&quot;you你&quot;</span>))</span>
-<span id="cb218-2"><a href="string-manipulation.html#cb218-2" tabindex="-1"></a>df</span></code></pre></div>
+<div class="sourceCode" id="cb223"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb223-1"><a href="string-manipulation.html#cb223-1" tabindex="-1"></a>df <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">x =</span> <span class="fu">c</span>(<span class="st">&quot;I我&quot;</span>, <span class="st">&quot;love愛&quot;</span>, <span class="st">&quot;you你&quot;</span>))</span>
+<span id="cb223-2"><a href="string-manipulation.html#cb223-2" tabindex="-1"></a>df</span></code></pre></div>
 <div data-pagedtable="false">
 <script data-pagedtable-source type="application/json">
 {"columns":[{"label":["x"],"name":[1],"type":["chr"],"align":["left"]}],"data":[{"1":"I我"},{"1":"love愛"},{"1":"you你"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
@@ -1836,8 +1836,8 @@ apple peel</code></pre>
 <p><span id="exr:unlabeled-div-13" class="exercise"><strong>Exercise 9.15  </strong></span>How to extract the numbers and split the numbers into <code>START</code> and <code>END</code> in the following data frame?</p>
 <hr />
 <p>Original data frame:</p>
-<div class="sourceCode" id="cb219"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb219-1"><a href="string-manipulation.html#cb219-1" tabindex="-1"></a>df <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">x =</span> <span class="fu">c</span>(<span class="st">&quot;1-12周&quot;</span>, <span class="st">&quot;1-10周&quot;</span>, <span class="st">&quot;5-12周&quot;</span>))</span>
-<span id="cb219-2"><a href="string-manipulation.html#cb219-2" tabindex="-1"></a>df</span></code></pre></div>
+<div class="sourceCode" id="cb224"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb224-1"><a href="string-manipulation.html#cb224-1" tabindex="-1"></a>df <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">x =</span> <span class="fu">c</span>(<span class="st">&quot;1-12周&quot;</span>, <span class="st">&quot;1-10周&quot;</span>, <span class="st">&quot;5-12周&quot;</span>))</span>
+<span id="cb224-2"><a href="string-manipulation.html#cb224-2" tabindex="-1"></a>df</span></code></pre></div>
 <div data-pagedtable="false">
 <script data-pagedtable-source type="application/json">
 {"columns":[{"label":["x"],"name":[1],"type":["chr"],"align":["left"]}],"data":[{"1":"1-12周"},{"1":"1-10周"},{"1":"5-12周"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
@@ -1857,8 +1857,8 @@ apple peel</code></pre>
 <p>How to extract all the individual digits of each token, compute the sum of the numbers, and save the results in a new column <code>SUM</code>?</p>
 <hr />
 <p>Original data frame:</p>
-<div class="sourceCode" id="cb220"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb220-1"><a href="string-manipulation.html#cb220-1" tabindex="-1"></a>df <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">x =</span> <span class="fu">c</span>(<span class="st">&quot;1234&quot;</span>, <span class="st">&quot;B246&quot;</span>, <span class="st">&quot;217C&quot;</span>, <span class="st">&quot;2357f&quot;</span>, <span class="st">&quot;21WD4&quot;</span>))</span>
-<span id="cb220-2"><a href="string-manipulation.html#cb220-2" tabindex="-1"></a>df</span></code></pre></div>
+<div class="sourceCode" id="cb225"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb225-1"><a href="string-manipulation.html#cb225-1" tabindex="-1"></a>df <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">x =</span> <span class="fu">c</span>(<span class="st">&quot;1234&quot;</span>, <span class="st">&quot;B246&quot;</span>, <span class="st">&quot;217C&quot;</span>, <span class="st">&quot;2357f&quot;</span>, <span class="st">&quot;21WD4&quot;</span>))</span>
+<span id="cb225-2"><a href="string-manipulation.html#cb225-2" tabindex="-1"></a>df</span></code></pre></div>
 <div data-pagedtable="false">
 <script data-pagedtable-source type="application/json">
 {"columns":[{"label":["x"],"name":[1],"type":["chr"],"align":["left"]}],"data":[{"1":"1234"},{"1":"B246"},{"1":"217C"},{"1":"2357f"},{"1":"21WD4"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
@@ -1882,8 +1882,8 @@ apple peel</code></pre>
 <p><span id="exr:lookaheadex" class="exercise"><strong>Exercise 9.16  </strong></span>How to extract all the numbers that follow a upper-casing letter? For example, <code>34</code> after <code>W</code>; <code>217</code> after <code>B</code>?</p>
 <hr />
 <p>Original data frame:</p>
-<div class="sourceCode" id="cb221"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb221-1"><a href="string-manipulation.html#cb221-1" tabindex="-1"></a>df <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">x =</span> <span class="fu">c</span>(<span class="st">&quot;12W34&quot;</span>, <span class="st">&quot;AB2C46&quot;</span>, <span class="st">&quot;B217C&quot;</span>, <span class="st">&quot;akTs6df&quot;</span>, <span class="st">&quot;21WD4&quot;</span>))</span>
-<span id="cb221-2"><a href="string-manipulation.html#cb221-2" tabindex="-1"></a>df</span></code></pre></div>
+<div class="sourceCode" id="cb226"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb226-1"><a href="string-manipulation.html#cb226-1" tabindex="-1"></a>df <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">x =</span> <span class="fu">c</span>(<span class="st">&quot;12W34&quot;</span>, <span class="st">&quot;AB2C46&quot;</span>, <span class="st">&quot;B217C&quot;</span>, <span class="st">&quot;akTs6df&quot;</span>, <span class="st">&quot;21WD4&quot;</span>))</span>
+<span id="cb226-2"><a href="string-manipulation.html#cb226-2" tabindex="-1"></a>df</span></code></pre></div>
 <div data-pagedtable="false">
 <script data-pagedtable-source type="application/json">
 {"columns":[{"label":["x"],"name":[1],"type":["chr"],"align":["left"]}],"data":[{"1":"12W34"},{"1":"AB2C46"},{"1":"B217C"},{"1":"akTs6df"},{"1":"21WD4"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
@@ -1914,22 +1914,22 @@ apple peel</code></pre>
 <h3><span class="header-section-number">9.8.1</span> Dictionary Entries<a href="string-manipulation.html#dictionary-entries" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p>In our <code>demo_data</code> directory, there is a file <code>demo_data/dict-ch-idiom.txt</code>, which includes a list of four-character idioms in Chinese. These idioms are collected from <a href="https://pinyin.sogou.com/dict/">搜狗輸入法詞庫</a> and the original file formats (<code>.scel</code>) have been combined, removed of duplicate cases, and converted to a more machine-readable format, i.e., <code>.txt</code>.</p>
 <p>Let’s first load the idioms dataset in R.</p>
-<div class="sourceCode" id="cb222"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb222-1"><a href="string-manipulation.html#cb222-1" tabindex="-1"></a><span class="do">## Loading file</span></span>
-<span id="cb222-2"><a href="string-manipulation.html#cb222-2" tabindex="-1"></a>all_idioms <span class="ot">&lt;-</span> <span class="fu">readLines</span>(<span class="at">con =</span> <span class="st">&quot;demo_data/dict-ch-idiom.txt&quot;</span>, <span class="at">encoding =</span> <span class="st">&quot;UTF-8&quot;</span>)</span>
-<span id="cb222-3"><a href="string-manipulation.html#cb222-3" tabindex="-1"></a></span>
-<span id="cb222-4"><a href="string-manipulation.html#cb222-4" tabindex="-1"></a><span class="do">## Checking first 6 tokens</span></span>
-<span id="cb222-5"><a href="string-manipulation.html#cb222-5" tabindex="-1"></a><span class="fu">head</span>(all_idioms)</span></code></pre></div>
+<div class="sourceCode" id="cb227"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb227-1"><a href="string-manipulation.html#cb227-1" tabindex="-1"></a><span class="do">## Loading file</span></span>
+<span id="cb227-2"><a href="string-manipulation.html#cb227-2" tabindex="-1"></a>all_idioms <span class="ot">&lt;-</span> <span class="fu">readLines</span>(<span class="at">con =</span> <span class="st">&quot;demo_data/dict-ch-idiom.txt&quot;</span>, <span class="at">encoding =</span> <span class="st">&quot;UTF-8&quot;</span>)</span>
+<span id="cb227-3"><a href="string-manipulation.html#cb227-3" tabindex="-1"></a></span>
+<span id="cb227-4"><a href="string-manipulation.html#cb227-4" tabindex="-1"></a><span class="do">## Checking first 6 tokens</span></span>
+<span id="cb227-5"><a href="string-manipulation.html#cb227-5" tabindex="-1"></a><span class="fu">head</span>(all_idioms)</span></code></pre></div>
 <pre class="rout"><code>[1] &quot;阿保之功&quot; &quot;阿保之勞&quot; &quot;阿鼻地獄&quot; &quot;阿鼻叫喚&quot; &quot;阿斗太子&quot; &quot;阿芙蓉膏&quot;</code></pre>
-<div class="sourceCode" id="cb224"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb224-1"><a href="string-manipulation.html#cb224-1" tabindex="-1"></a><span class="do">## Checking last 6 tokens</span></span>
-<span id="cb224-2"><a href="string-manipulation.html#cb224-2" tabindex="-1"></a><span class="fu">tail</span>(all_idioms)</span></code></pre></div>
+<div class="sourceCode" id="cb229"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb229-1"><a href="string-manipulation.html#cb229-1" tabindex="-1"></a><span class="do">## Checking last 6 tokens</span></span>
+<span id="cb229-2"><a href="string-manipulation.html#cb229-2" tabindex="-1"></a><span class="fu">tail</span>(all_idioms)</span></code></pre></div>
 <pre class="rout"><code>[1] &quot;罪無可逭&quot; &quot;罪人不帑&quot; &quot;作纛旗兒&quot; &quot;坐纛旂兒&quot; &quot;作姦犯科&quot; &quot;作育英才&quot;</code></pre>
-<div class="sourceCode" id="cb226"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb226-1"><a href="string-manipulation.html#cb226-1" tabindex="-1"></a><span class="do">## total number of tokens</span></span>
-<span id="cb226-2"><a href="string-manipulation.html#cb226-2" tabindex="-1"></a><span class="fu">length</span>(all_idioms)</span></code></pre></div>
+<div class="sourceCode" id="cb231"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb231-1"><a href="string-manipulation.html#cb231-1" tabindex="-1"></a><span class="do">## total number of tokens</span></span>
+<span id="cb231-2"><a href="string-manipulation.html#cb231-2" tabindex="-1"></a><span class="fu">length</span>(all_idioms)</span></code></pre></div>
 <pre class="rout"><code>[1] 56536</code></pre>
 <p>In order to make use of the tidy structure in R, we convert the vector into a <code>data.frame</code> (i.e., each row refers to one particular idiom type):</p>
-<div class="sourceCode" id="cb228"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb228-1"><a href="string-manipulation.html#cb228-1" tabindex="-1"></a>idiom <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">IDIOMS =</span> all_idioms)</span>
-<span id="cb228-2"><a href="string-manipulation.html#cb228-2" tabindex="-1"></a>idiom <span class="sc">%&gt;%</span></span>
-<span id="cb228-3"><a href="string-manipulation.html#cb228-3" tabindex="-1"></a>    head</span></code></pre></div>
+<div class="sourceCode" id="cb233"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb233-1"><a href="string-manipulation.html#cb233-1" tabindex="-1"></a>idiom <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">IDIOMS =</span> all_idioms)</span>
+<span id="cb233-2"><a href="string-manipulation.html#cb233-2" tabindex="-1"></a>idiom <span class="sc">%&gt;%</span></span>
+<span id="cb233-3"><a href="string-manipulation.html#cb233-3" tabindex="-1"></a>    head</span></code></pre></div>
 <div data-pagedtable="false">
 <script data-pagedtable-source type="application/json">
 {"columns":[{"label":[""],"name":["_rn_"],"type":[""],"align":["left"]},{"label":["IDIOMS"],"name":[1],"type":["chr"],"align":["left"]}],"data":[{"1":"阿保之功","_rn_":"1"},{"1":"阿保之勞","_rn_":"2"},{"1":"阿鼻地獄","_rn_":"3"},{"1":"阿鼻叫喚","_rn_":"4"},{"1":"阿斗太子","_rn_":"5"},{"1":"阿芙蓉膏","_rn_":"6"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
@@ -1939,62 +1939,62 @@ apple peel</code></pre>
 <div id="case-study-x來y去" class="section level3 hasAnchor" number="9.8.2">
 <h3><span class="header-section-number">9.8.2</span> Case Study: <code>X來Y去</code><a href="#case-study-x%E4%BE%86y%E5%8E%BB" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p>We can create a regular expression pattern to extract all idioms with the format of <code>X來Ｙ去</code>:</p>
-<div class="sourceCode" id="cb229"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb229-1"><a href="string-manipulation.html#cb229-1" tabindex="-1"></a>idiom <span class="sc">%&gt;%</span></span>
-<span id="cb229-2"><a href="string-manipulation.html#cb229-2" tabindex="-1"></a>    <span class="fu">filter</span>(<span class="fu">str_detect</span>(IDIOMS, <span class="st">&quot;.來.去&quot;</span>))</span></code></pre></div>
+<div class="sourceCode" id="cb234"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb234-1"><a href="string-manipulation.html#cb234-1" tabindex="-1"></a>idiom <span class="sc">%&gt;%</span></span>
+<span id="cb234-2"><a href="string-manipulation.html#cb234-2" tabindex="-1"></a>    <span class="fu">filter</span>(<span class="fu">str_detect</span>(IDIOMS, <span class="st">&quot;.來.去&quot;</span>))</span></code></pre></div>
 <div data-pagedtable="false">
 <script data-pagedtable-source type="application/json">
 {"columns":[{"label":["IDIOMS"],"name":[1],"type":["chr"],"align":["left"]}],"data":[{"1":"春來秋去"},{"1":"顛來播去"},{"1":"顛來簸去"},{"1":"顛來倒去"},{"1":"跌來碰去"},{"1":"東來西去"},{"1":"反來復去"},{"1":"番來復去"},{"1":"番來覆去"},{"1":"翻來復去"},{"1":"翻來覆去"},{"1":"返來復去"},{"1":"飛來飛去"},{"1":"浮來暫去"},{"1":"過來過去"},{"1":"好來好去"},{"1":"呼來喝去"},{"1":"來來去去"},{"1":"眉來眼去"},{"1":"眉來語去"},{"1":"明來暗去"},{"1":"明來明去"},{"1":"暮來朝去"},{"1":"南來北去"},{"1":"你來我去"},{"1":"年來歲去"},{"1":"人來客去"},{"1":"生來死去"},{"1":"說來道去"},{"1":"說來說去"},{"1":"絲來線去"},{"1":"想來想去"},{"1":"言來語去"},{"1":"一來二去"},{"1":"説來道去"},{"1":"説來説去"},{"1":"朝來暮去"},{"1":"直來直去"},{"1":"轉來轉去"},{"1":"左來右去"},{"1":"晃來晃去"},{"1":"有來有去"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
   </script>
 </div>
 <p>To analyze the meaning of this constructional schema, we can extract the characters in <code>X</code> and <code>Y</code> slots of the schema:</p>
-<div class="sourceCode" id="cb230"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb230-1"><a href="string-manipulation.html#cb230-1" tabindex="-1"></a><span class="do">## Version 1</span></span>
-<span id="cb230-2"><a href="string-manipulation.html#cb230-2" tabindex="-1"></a>idiom_laiqu <span class="ot">&lt;-</span> idiom <span class="sc">%&gt;%</span></span>
-<span id="cb230-3"><a href="string-manipulation.html#cb230-3" tabindex="-1"></a>    <span class="fu">filter</span>(<span class="fu">str_detect</span>(IDIOMS, <span class="st">&quot;.來.去&quot;</span>)) <span class="sc">%&gt;%</span></span>
-<span id="cb230-4"><a href="string-manipulation.html#cb230-4" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">PATTERN =</span> <span class="fu">str_replace</span>(IDIOMS, <span class="st">&quot;(.)來(.)去&quot;</span>, <span class="st">&quot;</span><span class="sc">\\</span><span class="st">1_</span><span class="sc">\\</span><span class="st">2&quot;</span>)) <span class="sc">%&gt;%</span></span>
-<span id="cb230-5"><a href="string-manipulation.html#cb230-5" tabindex="-1"></a>    <span class="fu">separate</span>(PATTERN, <span class="at">into =</span> <span class="fu">c</span>(<span class="st">&quot;W1&quot;</span>, <span class="st">&quot;W2&quot;</span>), <span class="at">sep =</span> <span class="st">&quot;_&quot;</span>)</span>
-<span id="cb230-6"><a href="string-manipulation.html#cb230-6" tabindex="-1"></a>idiom_laiqu</span></code></pre></div>
+<div class="sourceCode" id="cb235"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb235-1"><a href="string-manipulation.html#cb235-1" tabindex="-1"></a><span class="do">## Version 1</span></span>
+<span id="cb235-2"><a href="string-manipulation.html#cb235-2" tabindex="-1"></a>idiom_laiqu <span class="ot">&lt;-</span> idiom <span class="sc">%&gt;%</span></span>
+<span id="cb235-3"><a href="string-manipulation.html#cb235-3" tabindex="-1"></a>    <span class="fu">filter</span>(<span class="fu">str_detect</span>(IDIOMS, <span class="st">&quot;.來.去&quot;</span>)) <span class="sc">%&gt;%</span></span>
+<span id="cb235-4"><a href="string-manipulation.html#cb235-4" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">PATTERN =</span> <span class="fu">str_replace</span>(IDIOMS, <span class="st">&quot;(.)來(.)去&quot;</span>, <span class="st">&quot;</span><span class="sc">\\</span><span class="st">1_</span><span class="sc">\\</span><span class="st">2&quot;</span>)) <span class="sc">%&gt;%</span></span>
+<span id="cb235-5"><a href="string-manipulation.html#cb235-5" tabindex="-1"></a>    <span class="fu">separate</span>(PATTERN, <span class="at">into =</span> <span class="fu">c</span>(<span class="st">&quot;W1&quot;</span>, <span class="st">&quot;W2&quot;</span>), <span class="at">sep =</span> <span class="st">&quot;_&quot;</span>)</span>
+<span id="cb235-6"><a href="string-manipulation.html#cb235-6" tabindex="-1"></a>idiom_laiqu</span></code></pre></div>
 <div data-pagedtable="false">
 <script data-pagedtable-source type="application/json">
 {"columns":[{"label":["IDIOMS"],"name":[1],"type":["chr"],"align":["left"]},{"label":["W1"],"name":[2],"type":["chr"],"align":["left"]},{"label":["W2"],"name":[3],"type":["chr"],"align":["left"]}],"data":[{"1":"春來秋去","2":"春","3":"秋"},{"1":"顛來播去","2":"顛","3":"播"},{"1":"顛來簸去","2":"顛","3":"簸"},{"1":"顛來倒去","2":"顛","3":"倒"},{"1":"跌來碰去","2":"跌","3":"碰"},{"1":"東來西去","2":"東","3":"西"},{"1":"反來復去","2":"反","3":"復"},{"1":"番來復去","2":"番","3":"復"},{"1":"番來覆去","2":"番","3":"覆"},{"1":"翻來復去","2":"翻","3":"復"},{"1":"翻來覆去","2":"翻","3":"覆"},{"1":"返來復去","2":"返","3":"復"},{"1":"飛來飛去","2":"飛","3":"飛"},{"1":"浮來暫去","2":"浮","3":"暫"},{"1":"過來過去","2":"過","3":"過"},{"1":"好來好去","2":"好","3":"好"},{"1":"呼來喝去","2":"呼","3":"喝"},{"1":"來來去去","2":"來","3":"去"},{"1":"眉來眼去","2":"眉","3":"眼"},{"1":"眉來語去","2":"眉","3":"語"},{"1":"明來暗去","2":"明","3":"暗"},{"1":"明來明去","2":"明","3":"明"},{"1":"暮來朝去","2":"暮","3":"朝"},{"1":"南來北去","2":"南","3":"北"},{"1":"你來我去","2":"你","3":"我"},{"1":"年來歲去","2":"年","3":"歲"},{"1":"人來客去","2":"人","3":"客"},{"1":"生來死去","2":"生","3":"死"},{"1":"說來道去","2":"說","3":"道"},{"1":"說來說去","2":"說","3":"說"},{"1":"絲來線去","2":"絲","3":"線"},{"1":"想來想去","2":"想","3":"想"},{"1":"言來語去","2":"言","3":"語"},{"1":"一來二去","2":"一","3":"二"},{"1":"説來道去","2":"説","3":"道"},{"1":"説來説去","2":"説","3":"説"},{"1":"朝來暮去","2":"朝","3":"暮"},{"1":"直來直去","2":"直","3":"直"},{"1":"轉來轉去","2":"轉","3":"轉"},{"1":"左來右去","2":"左","3":"右"},{"1":"晃來晃去","2":"晃","3":"晃"},{"1":"有來有去","2":"有","3":"有"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
   </script>
 </div>
-<div class="sourceCode" id="cb231"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb231-1"><a href="string-manipulation.html#cb231-1" tabindex="-1"></a><span class="co"># ## version 2 require(tidyr) idiom %&gt;% filter(str_detect(string, &#39;.來.去&#39;))</span></span>
-<span id="cb231-2"><a href="string-manipulation.html#cb231-2" tabindex="-1"></a><span class="co"># %&gt;% mutate(string2 = string) %&gt;% extract(col=&#39;string2&#39;, into=c(&#39;w1&#39;,&#39;w2&#39;),</span></span>
-<span id="cb231-3"><a href="string-manipulation.html#cb231-3" tabindex="-1"></a><span class="co"># regex = &#39;(.)來(.)去&#39;)</span></span></code></pre></div>
+<div class="sourceCode" id="cb236"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb236-1"><a href="string-manipulation.html#cb236-1" tabindex="-1"></a><span class="co"># ## version 2 require(tidyr) idiom %&gt;% filter(str_detect(string, &#39;.來.去&#39;))</span></span>
+<span id="cb236-2"><a href="string-manipulation.html#cb236-2" tabindex="-1"></a><span class="co"># %&gt;% mutate(string2 = string) %&gt;% extract(col=&#39;string2&#39;, into=c(&#39;w1&#39;,&#39;w2&#39;),</span></span>
+<span id="cb236-3"><a href="string-manipulation.html#cb236-3" tabindex="-1"></a><span class="co"># regex = &#39;(.)來(.)去&#39;)</span></span></code></pre></div>
 <p>One empirical question is how many of these idioms are of the pattern W<sub>1</sub> = W<sub>2</sub> (e.g., 想來想去, 直來直去) and how many are of the pattern W<sub>1</sub> != W<sub>2</sub> (e.g., 說來道去, 朝來暮去):</p>
-<div class="sourceCode" id="cb232"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb232-1"><a href="string-manipulation.html#cb232-1" tabindex="-1"></a><span class="co"># Create `structure` column</span></span>
-<span id="cb232-2"><a href="string-manipulation.html#cb232-2" tabindex="-1"></a>idiom_laiqu_2 <span class="ot">&lt;-</span> idiom_laiqu <span class="sc">%&gt;%</span></span>
-<span id="cb232-3"><a href="string-manipulation.html#cb232-3" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">STRUCTURE =</span> <span class="fu">ifelse</span>(W1 <span class="sc">==</span> W2, <span class="st">&quot;XX&quot;</span>, <span class="st">&quot;XY&quot;</span>))</span>
-<span id="cb232-4"><a href="string-manipulation.html#cb232-4" tabindex="-1"></a></span>
-<span id="cb232-5"><a href="string-manipulation.html#cb232-5" tabindex="-1"></a>idiom_laiqu_2</span></code></pre></div>
+<div class="sourceCode" id="cb237"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb237-1"><a href="string-manipulation.html#cb237-1" tabindex="-1"></a><span class="co"># Create `structure` column</span></span>
+<span id="cb237-2"><a href="string-manipulation.html#cb237-2" tabindex="-1"></a>idiom_laiqu_2 <span class="ot">&lt;-</span> idiom_laiqu <span class="sc">%&gt;%</span></span>
+<span id="cb237-3"><a href="string-manipulation.html#cb237-3" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">STRUCTURE =</span> <span class="fu">ifelse</span>(W1 <span class="sc">==</span> W2, <span class="st">&quot;XX&quot;</span>, <span class="st">&quot;XY&quot;</span>))</span>
+<span id="cb237-4"><a href="string-manipulation.html#cb237-4" tabindex="-1"></a></span>
+<span id="cb237-5"><a href="string-manipulation.html#cb237-5" tabindex="-1"></a>idiom_laiqu_2</span></code></pre></div>
 <div data-pagedtable="false">
 <script data-pagedtable-source type="application/json">
 {"columns":[{"label":["IDIOMS"],"name":[1],"type":["chr"],"align":["left"]},{"label":["W1"],"name":[2],"type":["chr"],"align":["left"]},{"label":["W2"],"name":[3],"type":["chr"],"align":["left"]},{"label":["STRUCTURE"],"name":[4],"type":["chr"],"align":["left"]}],"data":[{"1":"春來秋去","2":"春","3":"秋","4":"XY"},{"1":"顛來播去","2":"顛","3":"播","4":"XY"},{"1":"顛來簸去","2":"顛","3":"簸","4":"XY"},{"1":"顛來倒去","2":"顛","3":"倒","4":"XY"},{"1":"跌來碰去","2":"跌","3":"碰","4":"XY"},{"1":"東來西去","2":"東","3":"西","4":"XY"},{"1":"反來復去","2":"反","3":"復","4":"XY"},{"1":"番來復去","2":"番","3":"復","4":"XY"},{"1":"番來覆去","2":"番","3":"覆","4":"XY"},{"1":"翻來復去","2":"翻","3":"復","4":"XY"},{"1":"翻來覆去","2":"翻","3":"覆","4":"XY"},{"1":"返來復去","2":"返","3":"復","4":"XY"},{"1":"飛來飛去","2":"飛","3":"飛","4":"XX"},{"1":"浮來暫去","2":"浮","3":"暫","4":"XY"},{"1":"過來過去","2":"過","3":"過","4":"XX"},{"1":"好來好去","2":"好","3":"好","4":"XX"},{"1":"呼來喝去","2":"呼","3":"喝","4":"XY"},{"1":"來來去去","2":"來","3":"去","4":"XY"},{"1":"眉來眼去","2":"眉","3":"眼","4":"XY"},{"1":"眉來語去","2":"眉","3":"語","4":"XY"},{"1":"明來暗去","2":"明","3":"暗","4":"XY"},{"1":"明來明去","2":"明","3":"明","4":"XX"},{"1":"暮來朝去","2":"暮","3":"朝","4":"XY"},{"1":"南來北去","2":"南","3":"北","4":"XY"},{"1":"你來我去","2":"你","3":"我","4":"XY"},{"1":"年來歲去","2":"年","3":"歲","4":"XY"},{"1":"人來客去","2":"人","3":"客","4":"XY"},{"1":"生來死去","2":"生","3":"死","4":"XY"},{"1":"說來道去","2":"說","3":"道","4":"XY"},{"1":"說來說去","2":"說","3":"說","4":"XX"},{"1":"絲來線去","2":"絲","3":"線","4":"XY"},{"1":"想來想去","2":"想","3":"想","4":"XX"},{"1":"言來語去","2":"言","3":"語","4":"XY"},{"1":"一來二去","2":"一","3":"二","4":"XY"},{"1":"説來道去","2":"説","3":"道","4":"XY"},{"1":"説來説去","2":"説","3":"説","4":"XX"},{"1":"朝來暮去","2":"朝","3":"暮","4":"XY"},{"1":"直來直去","2":"直","3":"直","4":"XX"},{"1":"轉來轉去","2":"轉","3":"轉","4":"XX"},{"1":"左來右去","2":"左","3":"右","4":"XY"},{"1":"晃來晃去","2":"晃","3":"晃","4":"XX"},{"1":"有來有去","2":"有","3":"有","4":"XX"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
   </script>
 </div>
-<div class="sourceCode" id="cb233"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb233-1"><a href="string-manipulation.html#cb233-1" tabindex="-1"></a><span class="co"># Count `structure` frequecnies</span></span>
-<span id="cb233-2"><a href="string-manipulation.html#cb233-2" tabindex="-1"></a>idiom_laiqu_count <span class="ot">&lt;-</span> idiom_laiqu_2 <span class="sc">%&gt;%</span></span>
-<span id="cb233-3"><a href="string-manipulation.html#cb233-3" tabindex="-1"></a>    <span class="fu">count</span>(STRUCTURE)</span>
-<span id="cb233-4"><a href="string-manipulation.html#cb233-4" tabindex="-1"></a></span>
-<span id="cb233-5"><a href="string-manipulation.html#cb233-5" tabindex="-1"></a>idiom_laiqu_count</span></code></pre></div>
+<div class="sourceCode" id="cb238"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb238-1"><a href="string-manipulation.html#cb238-1" tabindex="-1"></a><span class="co"># Count `structure` frequecnies</span></span>
+<span id="cb238-2"><a href="string-manipulation.html#cb238-2" tabindex="-1"></a>idiom_laiqu_count <span class="ot">&lt;-</span> idiom_laiqu_2 <span class="sc">%&gt;%</span></span>
+<span id="cb238-3"><a href="string-manipulation.html#cb238-3" tabindex="-1"></a>    <span class="fu">count</span>(STRUCTURE)</span>
+<span id="cb238-4"><a href="string-manipulation.html#cb238-4" tabindex="-1"></a></span>
+<span id="cb238-5"><a href="string-manipulation.html#cb238-5" tabindex="-1"></a>idiom_laiqu_count</span></code></pre></div>
 <div data-pagedtable="false">
 <script data-pagedtable-source type="application/json">
 {"columns":[{"label":["STRUCTURE"],"name":[1],"type":["chr"],"align":["left"]},{"label":["n"],"name":[2],"type":["int"],"align":["right"]}],"data":[{"1":"XX","2":"11"},{"1":"XY","2":"31"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
   </script>
 </div>
-<div class="sourceCode" id="cb234"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb234-1"><a href="string-manipulation.html#cb234-1" tabindex="-1"></a><span class="co"># Create barplots</span></span>
-<span id="cb234-2"><a href="string-manipulation.html#cb234-2" tabindex="-1"></a>idiom_laiqu_count <span class="sc">%&gt;%</span></span>
-<span id="cb234-3"><a href="string-manipulation.html#cb234-3" tabindex="-1"></a>    <span class="fu">ggplot</span>(<span class="fu">aes</span>(STRUCTURE, n, <span class="at">fill =</span> STRUCTURE)) <span class="sc">+</span> <span class="fu">geom_col</span>()</span></code></pre></div>
-<p><img src="figs/string-manipulation-unnamed-chunk-123-1.png" alt="" width="672" /></p>
-<div class="sourceCode" id="cb235"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb235-1"><a href="string-manipulation.html#cb235-1" tabindex="-1"></a><span class="do">########################## Another alterantive###</span></span>
-<span id="cb235-2"><a href="string-manipulation.html#cb235-2" tabindex="-1"></a></span>
-<span id="cb235-3"><a href="string-manipulation.html#cb235-3" tabindex="-1"></a><span class="co"># idiom_laiqu %&gt;% mutate(STRUCTURE = ifelse(W1==W2, &#39;XX&#39;,&#39;XY&#39;)) %&gt;%</span></span>
-<span id="cb235-4"><a href="string-manipulation.html#cb235-4" tabindex="-1"></a><span class="co"># count(STRUCTURE) %&gt;% ggplot(aes(STRUCTURE, n, fill = STRUCTURE)) + geom_col()</span></span></code></pre></div>
+<div class="sourceCode" id="cb239"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb239-1"><a href="string-manipulation.html#cb239-1" tabindex="-1"></a><span class="co"># Create barplots</span></span>
+<span id="cb239-2"><a href="string-manipulation.html#cb239-2" tabindex="-1"></a>idiom_laiqu_count <span class="sc">%&gt;%</span></span>
+<span id="cb239-3"><a href="string-manipulation.html#cb239-3" tabindex="-1"></a>    <span class="fu">ggplot</span>(<span class="fu">aes</span>(STRUCTURE, n, <span class="at">fill =</span> STRUCTURE)) <span class="sc">+</span> <span class="fu">geom_col</span>()</span></code></pre></div>
+<p><img src="figs/string-manipulation-unnamed-chunk-125-1.png" alt="" width="672" /></p>
+<div class="sourceCode" id="cb240"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb240-1"><a href="string-manipulation.html#cb240-1" tabindex="-1"></a><span class="do">########################## Another alterantive###</span></span>
+<span id="cb240-2"><a href="string-manipulation.html#cb240-2" tabindex="-1"></a></span>
+<span id="cb240-3"><a href="string-manipulation.html#cb240-3" tabindex="-1"></a><span class="co"># idiom_laiqu %&gt;% mutate(STRUCTURE = ifelse(W1==W2, &#39;XX&#39;,&#39;XY&#39;)) %&gt;%</span></span>
+<span id="cb240-4"><a href="string-manipulation.html#cb240-4" tabindex="-1"></a><span class="co"># count(STRUCTURE) %&gt;% ggplot(aes(STRUCTURE, n, fill = STRUCTURE)) + geom_col()</span></span></code></pre></div>
 <hr />
 <div class="exercise">
 <p><span id="exr:exidiom1" class="exercise"><strong>Exercise 9.18  </strong></span>Please use same dataset <code>idiom</code> (loaded from <code>demo_data/dict-ch-idiom.txt</code>) and extract all the idioms that fall into the schema of <code>一X一Y</code>.</p>
 <hr />
-<div class="sourceCode" id="cb236"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb236-1"><a href="string-manipulation.html#cb236-1" tabindex="-1"></a>idiom <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">string =</span> <span class="fu">readLines</span>(<span class="st">&quot;demo_data/dict-ch-idiom.txt&quot;</span>))</span></code></pre></div>
+<div class="sourceCode" id="cb241"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb241-1"><a href="string-manipulation.html#cb241-1" tabindex="-1"></a>idiom <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">string =</span> <span class="fu">readLines</span>(<span class="st">&quot;demo_data/dict-ch-idiom.txt&quot;</span>))</span></code></pre></div>
 <div data-pagedtable="false">
 <script data-pagedtable-source type="application/json">
 {"columns":[{"label":["string"],"name":[1],"type":["chr"],"align":["left"]},{"label":["w1"],"name":[2],"type":["chr"],"align":["left"]},{"label":["w2"],"name":[3],"type":["chr"],"align":["left"]}],"data":[{"1":"一鞍一馬","2":"鞍","3":"馬"},{"1":"一班一輩","2":"班","3":"輩"},{"1":"一班一級","2":"班","3":"級"},{"1":"一板一眼","2":"板","3":"眼"},{"1":"一悲一喜","2":"悲","3":"喜"},{"1":"一彼一此","2":"彼","3":"此"},{"1":"一缽一瓶","2":"缽","3":"瓶"},{"1":"一步一鬼","2":"步","3":"鬼"},{"1":"一步一計","2":"步","3":"計"},{"1":"一步一趨","2":"步","3":"趨"},{"1":"一草一木","2":"草","3":"木"},{"1":"一長一短","2":"長","3":"短"},{"1":"一倡一和","2":"倡","3":"和"},{"1":"一唱一和","2":"唱","3":"和"},{"1":"一成一旅","2":"成","3":"旅"},{"1":"一痴一醒","2":"痴","3":"醒"},{"1":"一弛一張","2":"弛","3":"張"},{"1":"一重一掩","2":"重","3":"掩"},{"1":"一酬一酢","2":"酬","3":"酢"},{"1":"一吹一唱","2":"吹","3":"唱"},{"1":"一搭一檔","2":"搭","3":"檔"},{"1":"一答一合","2":"答","3":"合"},{"1":"一簞一瓢","2":"簞","3":"瓢"},{"1":"一旦一夕","2":"旦","3":"夕"},{"1":"一刀一割","2":"刀","3":"割"},{"1":"一刀一槍","2":"刀","3":"槍"},{"1":"一德一心","2":"德","3":"心"},{"1":"一遞一答","2":"遞","3":"答"},{"1":"一遞一個","2":"遞","3":"個"},{"1":"一遞一句","2":"遞","3":"句"},{"1":"一遞一口","2":"遞","3":"口"},{"1":"一底一面","2":"底","3":"面"},{"1":"一遞一聲","2":"遞","3":"聲"},{"1":"一點一滴","2":"點","3":"滴"},{"1":"一東一西","2":"東","3":"西"},{"1":"一反一復","2":"反","3":"復"},{"1":"一房一臥","2":"房","3":"臥"},{"1":"一分一毫","2":"分","3":"毫"},{"1":"一分一厘","2":"分","3":"厘"},{"1":"一干一方","2":"干","3":"方"},{"1":"一根一板","2":"根","3":"板"},{"1":"一鼓一板","2":"鼓","3":"板"},{"1":"一官一集","2":"官","3":"集"},{"1":"一龜一鶴","2":"龜","3":"鶴"},{"1":"一壑一丘","2":"壑","3":"丘"},{"1":"一還一報","2":"還","3":"報"},{"1":"一晦一明","2":"晦","3":"明"},{"1":"一繼一及","2":"繼","3":"及"},{"1":"一家一火","2":"家","3":"火"},{"1":"一家一計","2":"家","3":"計"},{"1":"一甲一名","2":"甲","3":"名"},{"1":"一節一行","2":"節","3":"行"},{"1":"一莖一草","2":"莖","3":"草"},{"1":"一舉一動","2":"舉","3":"動"},{"1":"一口一聲","2":"口","3":"聲"},{"1":"一夔一契","2":"夔","3":"契"},{"1":"一拉一唱","2":"拉","3":"唱"},{"1":"一來一往","2":"來","3":"往"},{"1":"一老一實","2":"老","3":"實"},{"1":"一厘一毫","2":"厘","3":"毫"},{"1":"一鱗一爪","2":"鱗","3":"爪"},{"1":"一龍一蛇","2":"龍","3":"蛇"},{"1":"一龍一豬","2":"龍","3":"豬"},{"1":"一馬一鞍","2":"馬","3":"鞍"},{"1":"一模一樣","2":"模","3":"樣"},{"1":"一年一度","2":"年","3":"度"},{"1":"一年一回","2":"年","3":"回"},{"1":"一噴一醒","2":"噴","3":"醒"},{"1":"一嚬一笑","2":"嚬","3":"笑"},{"1":"一顰一笑","2":"顰","3":"笑"},{"1":"一瓶一缽","2":"瓶","3":"缽"},{"1":"一旗一槍","2":"旗","3":"槍"},{"1":"一槍一旗","2":"槍","3":"旗"},{"1":"一琴一鶴","2":"琴","3":"鶴"},{"1":"一丘一壑","2":"丘","3":"壑"},{"1":"一趨一步","2":"趨","3":"步"},{"1":"一诎一信","2":"诎","3":"信"},{"1":"一日一夕","2":"日","3":"夕"},{"1":"一日一夜","2":"日","3":"夜"},{"1":"一觴一詠","2":"觴","3":"詠"},{"1":"一生一代","2":"生","3":"代"},{"1":"一生一世","2":"生","3":"世"},{"1":"一時一刻","2":"時","3":"刻"},{"1":"一式一樣","2":"式","3":"樣"},{"1":"一手一腳","2":"手","3":"腳"},{"1":"一手一足","2":"手","3":"足"},{"1":"一絲一毫","2":"絲","3":"毫"},{"1":"一死一生","2":"死","3":"生"},{"1":"一替一句","2":"替","3":"句"},{"1":"一天一地","2":"天","3":"地"},{"1":"一問一臨","2":"問","3":"臨"},{"1":"一物一偏","2":"物","3":"偏"},{"1":"一五一十","2":"五","3":"十"},{"1":"一物一制","2":"物","3":"制"},{"1":"一物一主","2":"物","3":"主"},{"1":"一喜一悲","2":"喜","3":"悲"},{"1":"一夕一朝","2":"夕","3":"朝"},{"1":"一笑一顰","2":"笑","3":"顰"},{"1":"一心一德","2":"心","3":"德"},{"1":"一心一腹","2":"心","3":"腹"},{"1":"一心一計","2":"心","3":"計"},{"1":"一心一力","2":"心","3":"力"},{"1":"一心一路","2":"心","3":"路"},{"1":"一心一意","2":"心","3":"意"},{"1":"一熏一蕕","2":"熏","3":"蕕"},{"1":"一薰一蕕","2":"薰","3":"蕕"},{"1":"一言一動","2":"言","3":"動"},{"1":"一言一淚","2":"言","3":"淚"},{"1":"一言一行","2":"言","3":"行"},{"1":"一吟一詠","2":"吟","3":"詠"},{"1":"一飲一啄","2":"飲","3":"啄"},{"1":"一迎一合","2":"迎","3":"合"},{"1":"一迎一和","2":"迎","3":"和"},{"1":"一詠一觴","2":"詠","3":"觴"},{"1":"一游一豫","2":"游","3":"豫"},{"1":"一予一奪","2":"予","3":"奪"},{"1":"一豫一游","2":"豫","3":"游"},{"1":"一緣一會","2":"緣","3":"會"},{"1":"一臧一否","2":"臧","3":"否"},{"1":"一張一弛","2":"張","3":"弛"},{"1":"一朝一夕","2":"朝","3":"夕"},{"1":"一折一磨","2":"折","3":"磨"},{"1":"一針一線","2":"針","3":"線"},{"1":"一針一缐","2":"針","3":"缐"},{"1":"一枝一節","2":"枝","3":"節"},{"1":"一肢一節","2":"肢","3":"節"},{"1":"一治一亂","2":"治","3":"亂"},{"1":"一枝一棲","2":"枝","3":"棲"},{"1":"一字一板","2":"字","3":"板"},{"1":"一字一句","2":"字","3":"句"},{"1":"一字一淚","2":"字","3":"淚"},{"1":"一字一珠","2":"字","3":"珠"},{"1":"一坐一起","2":"坐","3":"起"},{"1":"一馳一張","2":"馳","3":"張"},{"1":"一搭一唱","2":"搭","3":"唱"},{"1":"一門一姓","2":"門","3":"姓"},{"1":"一粥一飯","2":"粥","3":"飯"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
@@ -2017,7 +2017,7 @@ apple peel</code></pre>
 <ul>
 <li>Type Distribution</li>
 </ul>
-<p><img src="figs/string-manipulation-unnamed-chunk-128-1.png" alt="" width="672" /></p>
+<p><img src="figs/string-manipulation-unnamed-chunk-130-1.png" alt="" width="672" /></p>
 </div>
 <div class="exercise">
 <p><span id="exr:exidiom3" class="exercise"><strong>Exercise 9.20  </strong></span>Following Exercise <a href="string-manipulation.html#exr:exidiom2">9.19</a>, for each type of the idioms (i.e., “A_A_” or “_A_A”), please provide their respective proportions of W<sub>1</sub> = W<sub>2</sub> vs. W<sub>1</sub> != W<sub>2</sub>, where W<sub>1</sub> and W<sub>2</sub> refer to the words filled in the variable slots (“_”) of the idiomatic templates.</p>
