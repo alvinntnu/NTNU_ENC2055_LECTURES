@@ -23,7 +23,7 @@
 <meta name="author" content="Alvin Chen (陳正賢）" />
 
 
-<meta name="date" content="2026-12-02" />
+<meta name="date" content="2026-12-09" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -1168,12 +1168,12 @@ apple peel</code></pre>
 <p>In <code>stringr</code>, there are a list of verbs that we can use with regular expressions:</p>
 <p><img src="images/regex-illustration.png" alt="" width="100%" /></p>
 <p><img src="images/stringr-verb.png" alt="" width="90%" /></p>
-<p>In the following examples, we use the uppercase placeholders <code>STRING</code> and <code>PATTERN</code> to represent the two primary arguments in <code>stringr</code> functions:</p>
+<p>In the following examples, we use the uppercase placeholders <code>CORPUS</code> and <code>PATTERN</code> to represent the two primary arguments in <code>stringr</code> functions:</p>
 <ul>
-<li><code>STRING</code>: A character vector of text sequences to search through (such as a vector of words, sentences, or documents).</li>
-<li><code>PATTERN</code>: A regular expression specifying the target text pattern.</li>
+<li><code>CORPUS</code>: A character vector of text sequences to search through (such as a vector of <em>words</em>, <em>sentences</em>, or <em>documents</em>).</li>
+<li><code>PATTERN</code>: A <strong>regular expression</strong> specifying the target linguistic pattern.</li>
 </ul>
-<div class="sourceCode" id="cb129"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb129-1"><a href="string-manipulation.html#cb129-1" tabindex="-1"></a><span class="do">## Define `STRING` using the first ten fruit names</span></span>
+<div class="sourceCode" id="cb129"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb129-1"><a href="string-manipulation.html#cb129-1" tabindex="-1"></a><span class="do">## Define `CORPUS` using the first ten fruit names</span></span>
 <span id="cb129-2"><a href="string-manipulation.html#cb129-2" tabindex="-1"></a>x <span class="ot">&lt;-</span> fruit <span class="sc">%&gt;%</span></span>
 <span id="cb129-3"><a href="string-manipulation.html#cb129-3" tabindex="-1"></a>    <span class="fu">head</span>(<span class="dv">10</span>)</span>
 <span id="cb129-4"><a href="string-manipulation.html#cb129-4" tabindex="-1"></a>x</span></code></pre></div>
@@ -1182,21 +1182,24 @@ apple peel</code></pre>
 <div id="str_detect" class="section level3 hasAnchor" number="9.4.1">
 <h3><span class="header-section-number">9.4.1</span> <code>str_detect()</code><a href="string-manipulation.html#str_detect" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><code>str_detect(STRING, PATTERN)</code>: Checks whether each element in <code>STRING</code> contains at least one match for <code>PATTERN</code>. It returns a <strong>logical vector</strong> (<code>TRUE</code> or <code>FALSE</code>) of the same length as <code>STRING</code>.</li>
+<li><code>str_detect(CORPUS, PATTERN)</code>: Checks whether each element in <code>CORPUS</code> contains at least one match for <code>PATTERN</code>. It returns a <strong>logical vector</strong> (<code>TRUE</code> or <code>FALSE</code>) of the same length as <code>CORPUS</code>.</li>
 </ul>
 <div class="sourceCode" id="cb131"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb131-1"><a href="string-manipulation.html#cb131-1" tabindex="-1"></a><span class="fu">str_detect</span>(x, <span class="st">&quot;e$&quot;</span>)</span></code></pre></div>
 <pre class="rout"><code> [1]  TRUE FALSE FALSE FALSE FALSE FALSE FALSE FALSE  TRUE FALSE</code></pre>
-<p>In this example, the regular expression <code>e$</code> matches the letter “e” at the end of a string. We can use this logical output to filter <code>x</code> and view the two matching fruit names:</p>
+<p>In this example, the regular expression <code>e$</code> checks whether each text string in <code>CORPUS</code> ends with the letter “e”. We can pass this logical output inside square brackets to filter <code>x</code> and view the two matching fruit names:</p>
 <div class="sourceCode" id="cb133"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb133-1"><a href="string-manipulation.html#cb133-1" tabindex="-1"></a>x[<span class="fu">str_detect</span>(x, <span class="st">&quot;e$&quot;</span>)]</span></code></pre></div>
 <pre class="rout"><code>[1] &quot;apple&quot;        &quot;blood orange&quot;</code></pre>
-<p>Because R treats <code>TRUE</code> as <code>1</code> and <code>FALSE</code> as <code>0</code>, we can also wrap <code>str_detect()</code> inside <code>sum()</code> to count how many elements in <code>x</code> contain at least one match (note that this counts matching <em>strings</em>, not the total number of individual <em>pattern occurrences</em>):</p>
+<p>Because R treats <code>TRUE</code> as <code>1</code> and <code>FALSE</code> as <code>0</code> in arithmetic operations, we can wrap <code>str_detect()</code> inside <code>sum()</code> to count how many elements in <code>x</code> contain at least one match.</p>
+<div class="alert">
+<p>Keep in mind that this counts matching <em>texts</em> rather than the total number of individual <em>pattern occurrences</em>.</p>
+</div>
 <div class="sourceCode" id="cb135"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb135-1"><a href="string-manipulation.html#cb135-1" tabindex="-1"></a><span class="fu">sum</span>(<span class="fu">str_detect</span>(x, <span class="st">&quot;e$&quot;</span>))</span></code></pre></div>
 <pre class="rout"><code>[1] 2</code></pre>
 </div>
 <div id="str_subset" class="section level3 hasAnchor" number="9.4.2">
 <h3><span class="header-section-number">9.4.2</span> <code>str_subset()</code><a href="string-manipulation.html#str_subset" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><code>str_subset(STRING, PATTERN)</code>: Filters <code>STRING</code> and returns only the elements that contain a <em>full or partial match</em> for <code>PATTERN</code>. Unlike <code>str_detect()</code>, which returns <code>TRUE</code> or <code>FALSE</code> values, <code>str_subset()</code> directly returns the matching text strings themselves.</li>
+<li><code>str_subset(CORPUS, PATTERN)</code>: Filters <code>CORPUS</code> and returns only the text elements that contain a <em>full or partial match</em> for <code>PATTERN</code>. Unlike <code>str_detect()</code>, which returns <code>TRUE</code> or <code>FALSE</code> values, <code>str_subset()</code> directly returns the matching texts themselves.</li>
 </ul>
 <div class="sourceCode" id="cb137"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb137-1"><a href="string-manipulation.html#cb137-1" tabindex="-1"></a><span class="fu">str_subset</span>(x, <span class="st">&quot;e$&quot;</span>)</span></code></pre></div>
 <pre class="rout"><code>[1] &quot;apple&quot;        &quot;blood orange&quot;</code></pre>
@@ -1207,23 +1210,23 @@ apple peel</code></pre>
 <div id="str_extract" class="section level3 hasAnchor" number="9.4.3">
 <h3><span class="header-section-number">9.4.3</span> <code>str_extract()</code><a href="string-manipulation.html#str_extract" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><code>str_extract(STRING, PATTERN)</code>: Extracts the substring corresponding to the <strong>first match</strong> of <code>PATTERN</code> in each element of <code>STRING</code>. It returns a character vector of the same length as <code>STRING</code>, returning <code>NA</code> for any string that does not contain a match.</li>
+<li><code>str_extract(CORPUS, PATTERN)</code>: Extracts the substring corresponding to the <strong>first match</strong> of <code>PATTERN</code> in each text element of <code>CORPUS</code>. It returns a character vector of the same length as <code>CORPUS</code>, returning <code>NA</code> for any text that does not contain a match.</li>
 </ul>
 <div class="sourceCode" id="cb141"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb141-1"><a href="string-manipulation.html#cb141-1" tabindex="-1"></a><span class="fu">str_extract</span>(x, <span class="st">&quot;[aeiou]&quot;</span>)</span></code></pre></div>
 <pre class="rout"><code> [1] &quot;a&quot; &quot;a&quot; &quot;a&quot; &quot;a&quot; &quot;e&quot; &quot;i&quot; &quot;a&quot; &quot;a&quot; &quot;o&quot; &quot;u&quot;</code></pre>
-<p>In this example, the regular expression <code>[aeiou]</code> matches any single lowercase vowel. Because <code>str_extract()</code> stops after the first occurrence in each element, it returns only the very first vowel found in each fruit name.</p>
+<p>In this example, the regular expression <code>[aeiou]</code> matches any single lowercase vowel. Because <code>str_extract()</code> stops after the first occurrence in each text element, it returns only the very first vowel found in each fruit name.</p>
 <div class="try">
-<p>Compare the output of <code>str_extract()</code> above with <code>str_subset()</code> below, and make sure you understand the difference between extracting a matched substring and returning the entire matching element.</p>
+<p>Compare the output of <code>str_extract()</code> above with <code>str_subset()</code> below, and make sure you understand the difference between extracting a matched substring and returning the entire matching text.</p>
 <div class="sourceCode" id="cb143"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb143-1"><a href="string-manipulation.html#cb143-1" tabindex="-1"></a><span class="fu">str_subset</span>(x, <span class="st">&quot;[aeiou]&quot;</span>)</span></code></pre></div>
 <pre class="rout"><code> [1] &quot;apple&quot;        &quot;apricot&quot;      &quot;avocado&quot;      &quot;banana&quot;       &quot;bell pepper&quot; 
  [6] &quot;bilberry&quot;     &quot;blackberry&quot;   &quot;blackcurrant&quot; &quot;blood orange&quot; &quot;blueberry&quot;   </code></pre>
 </div>
 <hr />
-<p>When a string contains multiple occurrences of a pattern, <code>str_extract()</code> still returns only the <strong>first match</strong>. To extract <strong>every match</strong> within each string, use <code>str_extract_all()</code>, which returns a list of character vectors:</p>
-<div class="sourceCode" id="cb145"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb145-1"><a href="string-manipulation.html#cb145-1" tabindex="-1"></a><span class="do">## extract vowel characters from each string</span></span>
-<span id="cb145-2"><a href="string-manipulation.html#cb145-2" tabindex="-1"></a><span class="fu">str_extract</span>(x, <span class="st">&quot;[aeiou]&quot;</span>)  <span class="do">## returns only the first vowel in each string</span></span></code></pre></div>
+<p>When a text contains multiple occurrences of a pattern, <code>str_extract()</code> still returns only the <strong>first match</strong>. To extract <strong>every match</strong> within each text element, use <code>str_extract_all()</code>, which returns a list of character vectors:</p>
+<div class="sourceCode" id="cb145"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb145-1"><a href="string-manipulation.html#cb145-1" tabindex="-1"></a><span class="do">## extract vowel characters from each text</span></span>
+<span id="cb145-2"><a href="string-manipulation.html#cb145-2" tabindex="-1"></a><span class="fu">str_extract</span>(x, <span class="st">&quot;[aeiou]&quot;</span>)  <span class="do">## returns only the first vowel in each text</span></span></code></pre></div>
 <pre class="rout"><code> [1] &quot;a&quot; &quot;a&quot; &quot;a&quot; &quot;a&quot; &quot;e&quot; &quot;i&quot; &quot;a&quot; &quot;a&quot; &quot;o&quot; &quot;u&quot;</code></pre>
-<div class="sourceCode" id="cb147"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb147-1"><a href="string-manipulation.html#cb147-1" tabindex="-1"></a><span class="fu">str_extract_all</span>(x, <span class="st">&quot;[aeiou]&quot;</span>)  <span class="do">## returns all vowels in each string as a list</span></span></code></pre></div>
+<div class="sourceCode" id="cb147"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb147-1"><a href="string-manipulation.html#cb147-1" tabindex="-1"></a><span class="fu">str_extract_all</span>(x, <span class="st">&quot;[aeiou]&quot;</span>)  <span class="do">## returns all vowels in each text as a list</span></span></code></pre></div>
 <pre class="rout"><code>[[1]]
 [1] &quot;a&quot; &quot;e&quot;
 
@@ -1254,23 +1257,23 @@ apple peel</code></pre>
 [[10]]
 [1] &quot;u&quot; &quot;e&quot; &quot;e&quot;</code></pre>
 <div class="warning">
-<p>In pattern matching, it is important to distinguish between the <strong>string</strong> (the input text being searched), the <strong>pattern</strong> (the regular expression), and the <strong>match</strong> (the exact substring that satisfies the pattern). Depending on how you write your pattern, the extracted match may be a small substring or the entire string.</p>
-<p>Recognizing whether your regex captures a partial substring or a full word is critical in computational text analysis:</p>
-<div class="sourceCode" id="cb149"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb149-1"><a href="string-manipulation.html#cb149-1" tabindex="-1"></a><span class="do">## extract only the string-initial vowel character</span></span>
+<p>In pattern matching, it is important to distinguish between the <strong>text</strong> (the input sequence being searched in <code>CORPUS</code>), the <strong>pattern</strong> (<code>PATTERN</code>, the regular expression), and the <strong>match</strong> (the exact substring that satisfies the pattern). Depending on how you write your pattern, the extracted match may be a small substring or the entire text.</p>
+<p>Recognizing whether your regex captures a partial substring or a full text is critical in computational text analysis:</p>
+<div class="sourceCode" id="cb149"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb149-1"><a href="string-manipulation.html#cb149-1" tabindex="-1"></a><span class="do">## extract only the text-initial vowel character</span></span>
 <span id="cb149-2"><a href="string-manipulation.html#cb149-2" tabindex="-1"></a><span class="fu">str_extract</span>(x, <span class="st">&quot;^[aeiou]&quot;</span>)</span></code></pre></div>
 <pre class="rout"><code> [1] &quot;a&quot; &quot;a&quot; &quot;a&quot; NA  NA  NA  NA  NA  NA  NA </code></pre>
-<div class="sourceCode" id="cb151"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb151-1"><a href="string-manipulation.html#cb151-1" tabindex="-1"></a><span class="do">## extract the entire word if it begins with a vowel</span></span>
+<div class="sourceCode" id="cb151"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb151-1"><a href="string-manipulation.html#cb151-1" tabindex="-1"></a><span class="do">## extract the entire text if it begins with a vowel</span></span>
 <span id="cb151-2"><a href="string-manipulation.html#cb151-2" tabindex="-1"></a><span class="fu">str_extract</span>(x, <span class="st">&quot;^[aeiou].+&quot;</span>)</span></code></pre></div>
 <pre class="rout"><code> [1] &quot;apple&quot;   &quot;apricot&quot; &quot;avocado&quot; NA        NA        NA        NA       
  [8] NA        NA        NA       </code></pre>
-<p>In the first example, <code>^[aeiou]</code> matches only a <strong>single character</strong> at the start of a string (anchored by <code>^</code>) that is one of the five vowels. The returned match is always one character long.</p>
-<p>In the second example, <code>^[aeiou].+</code> matches a vowel at the start of a string followed by one or more additional characters of any kind (<code>.+</code>). Because <code>.+</code> is greedy and consumes the rest of the text, the returned match spans the entire string (provided it has at least two characters).</p>
+<p>In the first example, <code>^[aeiou]</code> matches only a <strong>single character</strong> at the start of a text (anchored by <code>^</code>) that is one of the five vowels. The returned match is always one character long.</p>
+<p>In the second example, <code>^[aeiou].+</code> matches a vowel at the start of a text followed by one or more additional characters of any kind (<code>.+</code>). Because <code>.+</code> is greedy and consumes the rest of the text, the returned match spans the entire text (provided it has at least two characters).</p>
 </div>
 </div>
 <div id="str_match" class="section level3 hasAnchor" number="9.4.4">
 <h3><span class="header-section-number">9.4.4</span> <code>str_match()</code><a href="string-manipulation.html#str_match" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><code>str_match(STRING, PATTERN)</code>: Like <code>str_extract()</code>, this function extracts the <strong>first match</strong> of <code>PATTERN</code> in each element of <code>STRING</code>. However, it also extracts the individual <strong>capture groups</strong>—sub-patterns enclosed in <strong>parentheses</strong> <code>()</code> within your regular expression. Instead of a simple vector, <code>str_match()</code> returns a character matrix where the first column contains the full match and each subsequent column contains a capture group.</li>
+<li><code>str_match(CORPUS, PATTERN)</code>: Like <code>str_extract()</code>, this function extracts the <strong>first match</strong> of <code>PATTERN</code> in each text element of <code>CORPUS</code>. However, it also extracts the individual <strong>capture groups</strong> (sub-patterns enclosed in <strong>parentheses</strong> <code>()</code> within your regular expression). Instead of a simple vector, <code>str_match()</code> returns a character matrix where the first column contains the full match and each subsequent column contains a capture group.</li>
 </ul>
 <div class="sourceCode" id="cb153"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb153-1"><a href="string-manipulation.html#cb153-1" tabindex="-1"></a><span class="fu">str_match</span>(x, <span class="st">&quot;(bl)([aeiou]+)&quot;</span>)</span></code></pre></div>
 <pre class="rout"><code>      [,1]   [,2] [,3]
@@ -1289,7 +1292,7 @@ apple peel</code></pre>
 <li><strong><code>(bl)</code></strong>: The first capture group matches the exact letter sequence “bl”.</li>
 <li><strong><code>([aeiou]+)</code></strong>: The second capture group matches one or more consecutive vowels (a, e, i, o, u).</li>
 </ul>
-<p>When run on <code>x</code>, <code>str_match()</code> returns a two-dimensional character matrix containing both the complete match and each captured component. This structure makes it easy to isolate a specific sub-pattern—such as extracting only the vowel sequence from the second capture group:</p>
+<p>When run on <code>x</code>, <code>str_match()</code> returns a two-dimensional character matrix containing both the complete match and each captured component. This structure makes it easy to isolate a specific sub-pattern, such as extracting only the vowel sequence from the second capture group:</p>
 <div class="sourceCode" id="cb155"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb155-1"><a href="string-manipulation.html#cb155-1" tabindex="-1"></a>m <span class="ot">&lt;-</span> <span class="fu">str_match</span>(x, <span class="st">&quot;(bl)([aeiou]+)&quot;</span>)</span>
 <span id="cb155-2"><a href="string-manipulation.html#cb155-2" tabindex="-1"></a>m[, <span class="dv">3</span>]  <span class="do">## col 1: full match; col 2: 1st group; col 3: 2nd group</span></span></code></pre></div>
 <pre class="rout"><code> [1] NA   NA   NA   NA   NA   NA   &quot;a&quot;  &quot;a&quot;  &quot;oo&quot; &quot;ue&quot;</code></pre>
@@ -1298,7 +1301,7 @@ apple peel</code></pre>
 <div class="sourceCode" id="cb157"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb157-1"><a href="string-manipulation.html#cb157-1" tabindex="-1"></a><span class="fu">str_extract</span>(x, <span class="st">&quot;(bl)([aeiou]+)&quot;</span>)</span></code></pre></div>
 <pre class="rout"><code> [1] NA     NA     NA     NA     NA     NA     &quot;bla&quot;  &quot;bla&quot;  &quot;bloo&quot; &quot;blue&quot;</code></pre>
 <hr />
-<p>Just like <code>str_extract_all()</code>, if you need to extract <strong>all matches</strong> and their capture groups from each string—rather than stopping after the first match—use <code>str_match_all()</code>, which returns a list of character matrices:</p>
+<p>Just like <code>str_extract_all()</code>, if you need to extract <strong>all matches</strong> and their capture groups from each text element rather than stopping after the first match, use <code>str_match_all()</code>, which returns a list of character matrices:</p>
 <div class="sourceCode" id="cb159"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb159-1"><a href="string-manipulation.html#cb159-1" tabindex="-1"></a><span class="fu">str_match_all</span>(x, <span class="st">&quot;([pb])([aeiou]+)&quot;</span>)</span></code></pre></div>
 <pre class="rout"><code>[[1]]
      [,1] [,2] [,3]
@@ -1342,9 +1345,9 @@ apple peel</code></pre>
 <li><strong><code>([pb])</code></strong>: Matches either the letter “p” or “b”.</li>
 <li><strong><code>([aeiou]+)</code></strong>: Matches one or more consecutive vowels.</li>
 </ul>
-<p>Together, this pattern matches any consonant-vowel sequence beginning with “p” or “b”. Notice that in the list output, multi-match strings return multi-row matrices—for example, “bell pepper” returns three matches (“be”, “pe”, “pe”), while “bilberry” returns two (“bi”, “be”).</p>
+<p>Together, this pattern matches any consonant-vowel sequence beginning with “p” or “b”. Notice that in the list output, texts with multiple matches return multi-row matrices. For example, “bell pepper” returns three matches (“be”, “pe”, “pe”), while “bilberry” returns two (“bi”, “be”).</p>
 <div class="exercise">
-<p><span id="exr:unlabeled-div-4" class="exercise"><strong>Exercise 9.4  </strong></span>How do you use <code>str_match()</code> to find out all the <code>"c"+Vowel</code> structures, and at the same time identify which vowels follow the letter <code>c</code>?</p>
+<p><span id="exr:unlabeled-div-4" class="exercise"><strong>Exercise 9.4  </strong></span>How can you use <code>str_match()</code> to find every <code>"c" + vowel</code> sequence in <code>x</code>, while also isolating the specific vowel(s) that follow the letter <code>"c"</code>?</p>
 <pre class="rout"><code>[2] │ apri&lt;co&gt;t
 [3] │ avo&lt;ca&gt;do
 [8] │ black&lt;cu&gt;rrant</code></pre>
@@ -1361,13 +1364,13 @@ apple peel</code></pre>
 [10,] NA   NA  </code></pre>
 </div>
 <div class="exercise">
-<p><span id="exr:unlabeled-div-5" class="exercise"><strong>Exercise 9.5  </strong></span>Please use <code>str_match()</code> to find out all fruit names whose initial letter is a consonant letter (i.e., not any of <code>a, e, i, o, u</code>) and gets repeated in the remaining part of the word.</p>
-<p>The following is a sample output from <code>str_match()</code>:</p>
+<p><span id="exr:unlabeled-div-5" class="exercise"><strong>Exercise 9.5  </strong></span>Use <code>str_match()</code> to find all fruit names in <code>x</code> that begin with a consonant (any letter other than <code>a</code>, <code>e</code>, <code>i</code>, <code>o</code>, or <code>u</code>) and repeat that exact same consonant later in the word.</p>
+<p>Your <code>str_match()</code> output matrix should capture four columns:</p>
 <ul>
-<li>Column 1 refers to the match;</li>
-<li>Column 2 refers to the initial letter;</li>
-<li>Column 3 refers to the letters between the initial letter and the repeated same letter;</li>
-<li>Column 4 refers to the repeated letter, which is the same as the initial letter.</li>
+<li>Column 1: The full matched substring;</li>
+<li>Column 2: The text-initial consonant;</li>
+<li>Column 3: The intervening characters between the initial consonant and its repeated occurrence;</li>
+<li>Column 4: The repeated consonant itself (matching Column 2).</li>
 </ul>
 <pre class="rout"><code>      [,1]     [,2] [,3]   [,4]
  [1,] NA       NA   NA     NA  
@@ -1385,12 +1388,12 @@ apple peel</code></pre>
 <div id="str_replace" class="section level3 hasAnchor" number="9.4.5">
 <h3><span class="header-section-number">9.4.5</span> <code>str_replace()</code><a href="string-manipulation.html#str_replace" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><code>str_replace(STRING, PATTERN, REPLACEMENT)</code>: Replaces the <strong>first match</strong> of <code>PATTERN</code> in each element of <code>STRING</code> with <code>REPLACEMENT</code>.</li>
+<li><code>str_replace(CORPUS, PATTERN, REPLACEMENT)</code>: Replaces the <strong>first match</strong> of <code>PATTERN</code> in each text element of <code>CORPUS</code> with <code>REPLACEMENT</code>.</li>
 </ul>
 <div class="sourceCode" id="cb164"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb164-1"><a href="string-manipulation.html#cb164-1" tabindex="-1"></a><span class="fu">str_replace</span>(<span class="at">string =</span> x, <span class="at">pattern =</span> <span class="st">&quot;[aeiou]&quot;</span>, <span class="at">replacement =</span> <span class="st">&quot;V&quot;</span>)</span></code></pre></div>
 <pre class="rout"><code> [1] &quot;Vpple&quot;        &quot;Vpricot&quot;      &quot;Vvocado&quot;      &quot;bVnana&quot;       &quot;bVll pepper&quot; 
  [6] &quot;bVlberry&quot;     &quot;blVckberry&quot;   &quot;blVckcurrant&quot; &quot;blVod orange&quot; &quot;blVeberry&quot;   </code></pre>
-<p>To replace <strong>every match</strong> throughout each string rather than stopping after the first occurrence, use <code>str_replace_all()</code>:</p>
+<p>To replace <strong>every match</strong> throughout each text rather than stopping after the first occurrence, use <code>str_replace_all()</code>:</p>
 <div class="sourceCode" id="cb166"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb166-1"><a href="string-manipulation.html#cb166-1" tabindex="-1"></a><span class="fu">str_replace_all</span>(<span class="at">string =</span> x, <span class="at">pattern =</span> <span class="st">&quot;[aeiou]&quot;</span>, <span class="at">replacement =</span> <span class="st">&quot;V&quot;</span>)</span></code></pre></div>
 <pre class="rout"><code> [1] &quot;VpplV&quot;        &quot;VprVcVt&quot;      &quot;VvVcVdV&quot;      &quot;bVnVnV&quot;       &quot;bVll pVppVr&quot; 
  [6] &quot;bVlbVrry&quot;     &quot;blVckbVrry&quot;   &quot;blVckcVrrVnt&quot; &quot;blVVd VrVngV&quot; &quot;blVVbVrry&quot;   </code></pre>
@@ -1398,7 +1401,7 @@ apple peel</code></pre>
 <div id="str_split" class="section level3 hasAnchor" number="9.4.6">
 <h3><span class="header-section-number">9.4.6</span> <code>str_split()</code><a href="string-manipulation.html#str_split" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><code>str_split(STRING, PATTERN)</code>: Splits each string in <code>STRING</code> into smaller substrings wherever <code>PATTERN</code> occurs, effectively treating <code>PATTERN</code> as a delimiter for tokenization.</li>
+<li><code>str_split(CORPUS, PATTERN)</code>: Splits each text element in <code>CORPUS</code> into smaller substrings wherever <code>PATTERN</code> occurs, effectively treating <code>PATTERN</code> as a delimiter for tokenization.</li>
 </ul>
 <div class="sourceCode" id="cb168"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb168-1"><a href="string-manipulation.html#cb168-1" tabindex="-1"></a><span class="fu">print</span>(x)</span></code></pre></div>
 <pre class="rout"><code> [1] &quot;apple&quot;        &quot;apricot&quot;      &quot;avocado&quot;      &quot;banana&quot;       &quot;bell pepper&quot; 
@@ -1433,12 +1436,12 @@ apple peel</code></pre>
 
 [[10]]
 [1] &quot;&quot;   &quot;ue&quot; &quot;e&quot;  &quot;&quot;  </code></pre>
-<p>In this example, the regular expression <code>"[^aeiou]+"</code> matches any sequence of one or more non-vowel characters. When <code>str_split()</code> encounters a sequence of consonants, spaces, or punctuation, it breaks the string apart at that delimiter and removes the matched non-vowel characters. The function returns a <strong>list</strong> of character vectors, where each vector contains the remaining vowel sequences from each fruit name.</p>
+<p>In this example, the regular expression <code>"[^aeiou]+"</code> matches any sequence of one or more non-vowel characters. When <code>str_split()</code> encounters a sequence of consonants, spaces, or punctuation, it breaks the text apart at that delimiter and removes the matched non-vowel characters. The function returns a <strong>list</strong> of character vectors, where each vector contains the remaining vowel sequences from each fruit name.</p>
 <div class="try">
 <p>Notice that several vectors in the <code>str_split()</code> output above begin or end with empty strings (<code>""</code>). Can you figure out why those appear?</p>
 </div>
 <hr />
-<p>In text analytics, <code>str_split()</code> is especially useful for basic tokenization—breaking sentences or documents into individual words:</p>
+<p>In text analytics, <code>str_split()</code> is especially useful for basic tokenization (breaking sentences or documents into individual words):</p>
 <div class="sourceCode" id="cb172"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb172-1"><a href="string-manipulation.html#cb172-1" tabindex="-1"></a><span class="do">## Select the first five sentences</span></span>
 <span id="cb172-2"><a href="string-manipulation.html#cb172-2" tabindex="-1"></a>y <span class="ot">&lt;-</span> sentences <span class="sc">%&gt;%</span></span>
 <span id="cb172-3"><a href="string-manipulation.html#cb172-3" tabindex="-1"></a>    <span class="fu">head</span>(<span class="dv">5</span>)</span>
@@ -1469,7 +1472,7 @@ apple peel</code></pre>
 [[5]]
 [1] &quot;Rice&quot;   &quot;is&quot;     &quot;often&quot;  &quot;served&quot; &quot;in&quot;     &quot;round&quot;  &quot;bowls&quot;  &quot;&quot;      </code></pre>
 <div class="info">
-<p>By default, <code>str_split()</code> returns a <code>list</code> because different strings can split into different numbers of pieces. However, if each string splits into a predictable structure and you prefer a tabular output, setting <code>simplify = TRUE</code> returns a <strong>character matrix</strong> instead:</p>
+<p>By default, <code>str_split()</code> returns a <code>list</code> because different texts can split into different numbers of pieces. However, if each text splits into a predictable structure and you prefer a tabular output, setting <code>simplify = TRUE</code> returns a <strong>character matrix</strong> instead:</p>
 <div class="sourceCode" id="cb176"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb176-1"><a href="string-manipulation.html#cb176-1" tabindex="-1"></a>fields <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">&quot;Name: Hadley&quot;</span>, <span class="st">&quot;Country: NZ&quot;</span>, <span class="st">&quot;Age: 35&quot;</span>)</span>
 <span id="cb176-2"><a href="string-manipulation.html#cb176-2" tabindex="-1"></a></span>
 <span id="cb176-3"><a href="string-manipulation.html#cb176-3" tabindex="-1"></a><span class="do">## Default output: a list of character vectors</span></span>

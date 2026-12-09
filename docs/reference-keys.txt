@@ -412,3 +412,11 @@ exr:unnamed-chunk-39
 exr:unnamed-chunk-41
 exr:unnamed-chunk-43
 exr:unnamed-chunk-45
+exr:unnamed-chunk-16
+exr:unnamed-chunk-34
+exr:unnamed-chunk-38
+exr:unnamed-chunk-40
+exr:unnamed-chunk-42
+exr:unnamed-chunk-44
+exr:unnamed-chunk-46
+lexical-dispersion-plot

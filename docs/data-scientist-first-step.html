@@ -23,7 +23,7 @@
 <meta name="author" content="Alvin Chen (陳正賢）" />
 
 
-<meta name="date" content="2026-12-02" />
+<meta name="date" content="2026-12-09" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -54,11 +54,6 @@
 <link href="libs/anchor-sections-1.1.0/anchor-sections.css" rel="stylesheet" />
 <link href="libs/anchor-sections-1.1.0/anchor-sections-hash.css" rel="stylesheet" />
 <script src="libs/anchor-sections-1.1.0/anchor-sections.js"></script>
-<link href="libs/htmltools-fill-0.5.9/fill.css" rel="stylesheet" />
-<script src="libs/htmlwidgets-1.6.4/htmlwidgets.js"></script>
-<script src="libs/viz-1.8.2/viz.js"></script>
-<link href="libs/DiagrammeR-styles-0.2/styles.css" rel="stylesheet" />
-<script src="libs/grViz-binding-1.0.11/grViz.js"></script>
 <script src="https://hypothes.is/embed.js" async></script>
 
 
@@ -715,8 +710,7 @@ document.writeln ("This page was last updated: " + LastUpdated);
 </div>
 <div id="workflow" class="section level2 hasAnchor" number="12.2">
 <h2><span class="header-section-number">12.2</span> Workflow<a href="data-scientist-first-step.html#workflow" class="anchor-section" aria-label="Anchor link to header"></a></h2>
-<div class="grViz html-widget html-fill-item" id="htmlwidget-8c2f29c9d2b829b645ad" style="width:100%;height:1152px;"></div>
-<script type="application/json" data-for="htmlwidget-8c2f29c9d2b829b645ad">{"x":{"diagram":"digraph {\n  \ngraph[layout = dot]\n\nnode[style=filled, color = grey90, penwidth = 0.3, fontcolor = grey30]\nedge[color= grey40, alpha = 0.2, penwidth= 0.4, arrowsize=0.8, arrowhead = normal]\n\na1 [label = \"Collect Data\", shape = folder, fillcolor= \"#B0E2FC\"]\na2 [label = \"Import Data\", shape=document, fillcolor= \"#96F597\"]\na3 [label = \"Normalize Column Names\", shape=document, fillcolor= \"#96F597\"]\na4 [label = \"Check Missing Data\", shape=document, fillcolor= \"#96F597\"]\na5 [label = \"Data Preprocessing\", shape=document, fillcolor= \"#96F597\"]\n\n# a51 [label = \"Duplicates\", shape=oval, fillcolor= \"#96F597\"]\n# a52 [label = \"Errors\", shape=oval, fillcolor= \"#96F597\"]\n# a53 [label = \"Data Transformation\", shape=oval, fillcolor= \"#96F597\"]\n# a54 [label = \"Pattern Extraction\", shape=oval, fillcolor= \"#96F597\"]\n\nb [label = \"Exploratory Data Analysis\", shape=document, fillcolor= \"#96F597\"]\nb1 [label = \"Descriptive Statistics\", shape=oval, fillcolor= \"#96F597\"]\nb2 [label = \"Data Visualization\", shape=oval, fillcolor= \"#96F597\"]\nc [label = \"Statistical Analysis\", shape=document, fillcolor= \"#F5A9F2\"]\nd [label = \"Reports\", shape=document, fillcolor= \"#F5A9F2\"]\n\n\na1 -> a2 -> a3 -> a4 -> a5 \n\n# a5 -> a51 ->b\n# a5 -> a52 ->b\n# a5 -> a53 ->b\n# a5 -> a54 ->b\n\na5 ->b\n\nb->b1\nb->b2\nb1->c\nb2->c\nc->d\n\n}","config":{"engine":"dot","options":null}},"evals":[],"jsHooks":[]}</script>
+<p><img src="images/data_analysis_workflow_flowchart.jpg" alt="" width="100%" /></p>
 </div>
 <div id="column-names" class="section level2 hasAnchor" number="12.3">
 <h2><span class="header-section-number">12.3</span> Column Names<a href="data-scientist-first-step.html#column-names" class="anchor-section" aria-label="Anchor link to header"></a></h2>
@@ -930,14 +924,14 @@ There are two variants of the integer division:</p>
 <span id="cb27-4"><a href="data-scientist-first-step.html#cb27-4" tabindex="-1"></a>    <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> Category, <span class="at">y =</span> n, <span class="at">fill =</span> Category)) <span class="sc">+</span> <span class="fu">geom_col</span>() <span class="sc">+</span> <span class="fu">geom_text</span>(<span class="fu">aes</span>(<span class="at">label =</span> n),</span>
 <span id="cb27-5"><a href="data-scientist-first-step.html#cb27-5" tabindex="-1"></a>    <span class="at">vjust =</span> <span class="sc">-</span><span class="fl">0.25</span>) <span class="sc">+</span> <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">&quot;No. of Laureates in Different Disciplines&quot;</span>, <span class="at">x =</span> <span class="st">&quot;Category&quot;</span>,</span>
 <span id="cb27-6"><a href="data-scientist-first-step.html#cb27-6" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">&quot;N&quot;</span>) <span class="sc">+</span> <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">&quot;none&quot;</span>)</span></code></pre></div>
-<p><img src="figs/data-scientist-first-step-unnamed-chunk-18-1.png" alt="" width="672" /></p>
+<p><img src="figs/data-scientist-first-step-unnamed-chunk-19-1.png" alt="" width="672" /></p>
 <div class="sourceCode" id="cb28"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb28-1"><a href="data-scientist-first-step.html#cb28-1" tabindex="-1"></a><span class="do">## barplots (ordered)</span></span>
 <span id="cb28-2"><a href="data-scientist-first-step.html#cb28-2" tabindex="-1"></a>nobel_winners <span class="sc">%&gt;%</span></span>
 <span id="cb28-3"><a href="data-scientist-first-step.html#cb28-3" tabindex="-1"></a>    <span class="fu">count</span>(Category) <span class="sc">%&gt;%</span></span>
 <span id="cb28-4"><a href="data-scientist-first-step.html#cb28-4" tabindex="-1"></a>    <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> <span class="fu">fct_reorder</span>(Category, <span class="sc">-</span>n), <span class="at">y =</span> n, <span class="at">fill =</span> Category)) <span class="sc">+</span> <span class="fu">geom_col</span>() <span class="sc">+</span></span>
 <span id="cb28-5"><a href="data-scientist-first-step.html#cb28-5" tabindex="-1"></a>    <span class="fu">geom_text</span>(<span class="fu">aes</span>(<span class="at">label =</span> n), <span class="at">vjust =</span> <span class="sc">-</span><span class="fl">0.25</span>) <span class="sc">+</span> <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">&quot;No. of Laureates in Different Disciplines&quot;</span>,</span>
 <span id="cb28-6"><a href="data-scientist-first-step.html#cb28-6" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">&quot;Category&quot;</span>, <span class="at">y =</span> <span class="st">&quot;N&quot;</span>) <span class="sc">+</span> <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">&quot;none&quot;</span>)</span></code></pre></div>
-<p><img src="figs/data-scientist-first-step-unnamed-chunk-19-1.png" alt="" width="672" /></p>
+<p><img src="figs/data-scientist-first-step-unnamed-chunk-20-1.png" alt="" width="672" /></p>
 <p>An even more dynamic graph:</p>
 <div class="sourceCode" id="cb29"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb29-1"><a href="data-scientist-first-step.html#cb29-1" tabindex="-1"></a><span class="do">## barplot (dynamic)</span></span>
 <span id="cb29-2"><a href="data-scientist-first-step.html#cb29-2" tabindex="-1"></a></span>
@@ -952,7 +946,7 @@ There are two variants of the integer division:</p>
 <span id="cb29-11"><a href="data-scientist-first-step.html#cb29-11" tabindex="-1"></a>    <span class="at">vjust =</span> <span class="sc">-</span><span class="fl">0.25</span>) <span class="sc">+</span> <span class="fu">geom_col</span>() <span class="sc">+</span> <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">&quot;No. of Laureates in Different Disciplines&quot;</span>,</span>
 <span id="cb29-12"><a href="data-scientist-first-step.html#cb29-12" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">&quot;Category&quot;</span>, <span class="at">y =</span> <span class="st">&quot;N&quot;</span>) <span class="sc">+</span> <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">&quot;none&quot;</span>) <span class="sc">+</span> <span class="fu">transition_states</span>(Category) <span class="sc">+</span></span>
 <span id="cb29-13"><a href="data-scientist-first-step.html#cb29-13" tabindex="-1"></a>    <span class="fu">shadow_mark</span>(<span class="at">past =</span> <span class="cn">TRUE</span>)</span></code></pre></div>
-<p><img src="figs/data-scientist-first-step-unnamed-chunk-20-1.gif" /><!-- --></p>
+<p><img src="figs/data-scientist-first-step-unnamed-chunk-21-1.gif" /><!-- --></p>
 </div>
 <div id="age-distribution" class="section level3 hasAnchor" number="12.6.2">
 <h3><span class="header-section-number">12.6.2</span> Age Distribution<a href="data-scientist-first-step.html#age-distribution" class="anchor-section" aria-label="Anchor link to header"></a></h3>
@@ -983,15 +977,15 @@ se         0.41820389</code></pre>
 <span id="cb34-2"><a href="data-scientist-first-step.html#cb34-2" tabindex="-1"></a>nobel_winners <span class="sc">%&gt;%</span></span>
 <span id="cb34-3"><a href="data-scientist-first-step.html#cb34-3" tabindex="-1"></a>    <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(Prize_Age)) <span class="sc">%&gt;%</span></span>
 <span id="cb34-4"><a href="data-scientist-first-step.html#cb34-4" tabindex="-1"></a>    <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> Prize_Age)) <span class="sc">+</span> <span class="fu">geom_histogram</span>(<span class="at">color =</span> <span class="st">&quot;white&quot;</span>)</span></code></pre></div>
-<p><img src="figs/data-scientist-first-step-unnamed-chunk-21-1.png" alt="" width="672" /></p>
+<p><img src="figs/data-scientist-first-step-unnamed-chunk-22-1.png" alt="" width="672" /></p>
 <div class="sourceCode" id="cb35"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb35-1"><a href="data-scientist-first-step.html#cb35-1" tabindex="-1"></a><span class="do">## boxplot</span></span>
 <span id="cb35-2"><a href="data-scientist-first-step.html#cb35-2" tabindex="-1"></a>nobel_winners <span class="sc">%&gt;%</span></span>
 <span id="cb35-3"><a href="data-scientist-first-step.html#cb35-3" tabindex="-1"></a>    <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(Prize_Age)) <span class="sc">%&gt;%</span></span>
 <span id="cb35-4"><a href="data-scientist-first-step.html#cb35-4" tabindex="-1"></a>    <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">y =</span> Prize_Age)) <span class="sc">+</span> <span class="fu">geom_boxplot</span>()</span></code></pre></div>
-<p><img src="figs/data-scientist-first-step-unnamed-chunk-21-2.png" alt="" width="672" /></p>
+<p><img src="figs/data-scientist-first-step-unnamed-chunk-22-2.png" alt="" width="672" /></p>
 <div class="exercise">
 <p><span id="exr:unlabeled-div-1" class="exercise"><strong>Exercise 12.1  </strong></span>In the above example, we can see that in the boxplot, there is one outlier in terms of the prize winning age. How can we identify this particular case from the dataset and specify its information (i.e., <code>id</code> and <code>prize_age</code>) in the graph?</p>
-<p><img src="figs/data-scientist-first-step-unnamed-chunk-22-1.png" alt="" width="672" /></p>
+<p><img src="figs/data-scientist-first-step-unnamed-chunk-23-1.png" alt="" width="672" /></p>
 </div>
 </div>
 <div id="category-x-age-interaction" class="section level3 hasAnchor" number="12.6.3">
@@ -1016,25 +1010,25 @@ se         0.41820389</code></pre>
 <span id="cb37-3"><a href="data-scientist-first-step.html#cb37-3" tabindex="-1"></a>    <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(Prize_Age)) <span class="sc">%&gt;%</span></span>
 <span id="cb37-4"><a href="data-scientist-first-step.html#cb37-4" tabindex="-1"></a>    <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> Prize_Age, <span class="at">fill =</span> Category, <span class="at">color =</span> Category)) <span class="sc">+</span> <span class="fu">geom_histogram</span>(<span class="at">color =</span> <span class="st">&quot;white&quot;</span>) <span class="sc">+</span></span>
 <span id="cb37-5"><a href="data-scientist-first-step.html#cb37-5" tabindex="-1"></a>    <span class="fu">facet_wrap</span>(<span class="sc">~</span>Category) <span class="sc">+</span> <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">&quot;none&quot;</span>)</span></code></pre></div>
-<p><img src="figs/data-scientist-first-step-unnamed-chunk-23-1.png" alt="" width="672" /></p>
+<p><img src="figs/data-scientist-first-step-unnamed-chunk-24-1.png" alt="" width="672" /></p>
 <div class="sourceCode" id="cb38"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb38-1"><a href="data-scientist-first-step.html#cb38-1" tabindex="-1"></a><span class="do">## Density graphs</span></span>
 <span id="cb38-2"><a href="data-scientist-first-step.html#cb38-2" tabindex="-1"></a>nobel_winners <span class="sc">%&gt;%</span></span>
 <span id="cb38-3"><a href="data-scientist-first-step.html#cb38-3" tabindex="-1"></a>    <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(Prize_Age)) <span class="sc">%&gt;%</span></span>
 <span id="cb38-4"><a href="data-scientist-first-step.html#cb38-4" tabindex="-1"></a>    <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> Prize_Age, <span class="at">fill =</span> Category, <span class="at">color =</span> Category)) <span class="sc">+</span> <span class="fu">geom_density</span>() <span class="sc">+</span></span>
 <span id="cb38-5"><a href="data-scientist-first-step.html#cb38-5" tabindex="-1"></a>    <span class="fu">facet_wrap</span>(<span class="sc">~</span>Category) <span class="sc">+</span> <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">&quot;none&quot;</span>)</span></code></pre></div>
-<p><img src="figs/data-scientist-first-step-unnamed-chunk-23-2.png" alt="" width="672" /></p>
+<p><img src="figs/data-scientist-first-step-unnamed-chunk-24-2.png" alt="" width="672" /></p>
 <div class="sourceCode" id="cb39"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb39-1"><a href="data-scientist-first-step.html#cb39-1" tabindex="-1"></a><span class="do">## boxplot</span></span>
 <span id="cb39-2"><a href="data-scientist-first-step.html#cb39-2" tabindex="-1"></a>nobel_winners <span class="sc">%&gt;%</span></span>
 <span id="cb39-3"><a href="data-scientist-first-step.html#cb39-3" tabindex="-1"></a>    <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(Prize_Age)) <span class="sc">%&gt;%</span></span>
 <span id="cb39-4"><a href="data-scientist-first-step.html#cb39-4" tabindex="-1"></a>    <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> Category, <span class="at">y =</span> Prize_Age, <span class="at">fill =</span> Category)) <span class="sc">+</span> <span class="fu">geom_boxplot</span>(<span class="at">notch =</span> T)</span></code></pre></div>
-<p><img src="figs/data-scientist-first-step-unnamed-chunk-23-3.png" alt="" width="672" /></p>
+<p><img src="figs/data-scientist-first-step-unnamed-chunk-24-3.png" alt="" width="672" /></p>
 <div class="sourceCode" id="cb40"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb40-1"><a href="data-scientist-first-step.html#cb40-1" tabindex="-1"></a><span class="do">## mean and CI plots</span></span>
 <span id="cb40-2"><a href="data-scientist-first-step.html#cb40-2" tabindex="-1"></a>nobel_winners <span class="sc">%&gt;%</span></span>
 <span id="cb40-3"><a href="data-scientist-first-step.html#cb40-3" tabindex="-1"></a>    <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(Prize_Age)) <span class="sc">%&gt;%</span></span>
 <span id="cb40-4"><a href="data-scientist-first-step.html#cb40-4" tabindex="-1"></a>    <span class="fu">ggplot</span>(<span class="fu">aes</span>(Category, Prize_Age, <span class="at">fill =</span> Category)) <span class="sc">+</span> <span class="fu">stat_summary</span>(<span class="at">fun =</span> mean,</span>
 <span id="cb40-5"><a href="data-scientist-first-step.html#cb40-5" tabindex="-1"></a>    <span class="at">geom =</span> <span class="st">&quot;bar&quot;</span>, <span class="at">fill =</span> <span class="st">&quot;white&quot;</span>, <span class="at">color =</span> <span class="st">&quot;black&quot;</span>) <span class="sc">+</span> <span class="fu">stat_summary</span>(<span class="at">fun.data =</span> <span class="cf">function</span>(x) <span class="fu">mean_se</span>(x,</span>
 <span id="cb40-6"><a href="data-scientist-first-step.html#cb40-6" tabindex="-1"></a>    <span class="at">mult =</span> <span class="fl">1.96</span>), <span class="at">geom =</span> <span class="st">&quot;errorbar&quot;</span>, <span class="at">width =</span> <span class="fl">0.1</span>, <span class="at">color =</span> <span class="st">&quot;grey40&quot;</span>)</span></code></pre></div>
-<p><img src="figs/data-scientist-first-step-unnamed-chunk-23-4.png" alt="" width="672" /></p>
+<p><img src="figs/data-scientist-first-step-unnamed-chunk-24-4.png" alt="" width="672" /></p>
 <div class="info">
 <p><code>geom_density_ridges()</code> is a visualization function from the <code>ggridges</code> package in R. It allows you to create ridgeline plots, also known as density ridgeline plots or joyplots. These plots display the density distribution of a variable across different categories or groups.</p>
 <p>The function <code>geom_density_ridges()</code> takes your data and maps a continuous variable to the y-axis to represent the density. The x-axis represents the categories or groups you want to compare. Each category is represented by a ridgeline, and the density of the variable is visualized as the height or thickness of the ridgeline.</p>
@@ -1044,7 +1038,7 @@ se         0.41820389</code></pre>
 <span id="cb41-3"><a href="data-scientist-first-step.html#cb41-3" tabindex="-1"></a>nobel_winners <span class="sc">%&gt;%</span></span>
 <span id="cb41-4"><a href="data-scientist-first-step.html#cb41-4" tabindex="-1"></a>    <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(Prize_Age)) <span class="sc">%&gt;%</span></span>
 <span id="cb41-5"><a href="data-scientist-first-step.html#cb41-5" tabindex="-1"></a>    <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> Prize_Age, <span class="at">y =</span> Category, <span class="at">fill =</span> Category)) <span class="sc">+</span> <span class="fu">geom_density_ridges</span>()</span></code></pre></div>
-<p><img src="figs/data-scientist-first-step-unnamed-chunk-24-1.png" alt="" width="672" /></p>
+<p><img src="figs/data-scientist-first-step-unnamed-chunk-25-1.png" alt="" width="672" /></p>
 </div>
 </div>
 <div id="gender-distribution" class="section level3 hasAnchor" number="12.6.4">
@@ -1066,7 +1060,7 @@ se         0.41820389</code></pre>
 <span id="cb43-2"><a href="data-scientist-first-step.html#cb43-2" tabindex="-1"></a>nobel_winners <span class="sc">%&gt;%</span></span>
 <span id="cb43-3"><a href="data-scientist-first-step.html#cb43-3" tabindex="-1"></a>    <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(Sex)) <span class="sc">%&gt;%</span></span>
 <span id="cb43-4"><a href="data-scientist-first-step.html#cb43-4" tabindex="-1"></a>    <span class="fu">ggplot</span>(<span class="fu">aes</span>(Sex)) <span class="sc">+</span> <span class="fu">geom_bar</span>(<span class="at">fill =</span> <span class="st">&quot;white&quot;</span>, <span class="at">color =</span> <span class="st">&quot;black&quot;</span>)</span></code></pre></div>
-<p><img src="figs/data-scientist-first-step-unnamed-chunk-25-1.png" alt="" width="672" /></p>
+<p><img src="figs/data-scientist-first-step-unnamed-chunk-26-1.png" alt="" width="672" /></p>
 </div>
 <div id="age-x-gender-interaction" class="section level3 hasAnchor" number="12.6.5">
 <h3><span class="header-section-number">12.6.5</span> Age x Gender Interaction<a href="data-scientist-first-step.html#age-x-gender-interaction" class="anchor-section" aria-label="Anchor link to header"></a></h3>
@@ -1093,7 +1087,7 @@ se         0.41820389</code></pre>
 <span id="cb45-3"><a href="data-scientist-first-step.html#cb45-3" tabindex="-1"></a>    <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(Sex) <span class="sc">&amp;</span> <span class="sc">!</span><span class="fu">is.na</span>(Prize_Age)) <span class="sc">%&gt;%</span></span>
 <span id="cb45-4"><a href="data-scientist-first-step.html#cb45-4" tabindex="-1"></a>    <span class="fu">ggplot</span>(<span class="fu">aes</span>(Sex, Prize_Age, <span class="at">fill =</span> Sex)) <span class="sc">+</span> <span class="fu">geom_boxplot</span>(<span class="at">notch =</span> T, <span class="at">color =</span> <span class="st">&quot;grey30&quot;</span>) <span class="sc">+</span></span>
 <span id="cb45-5"><a href="data-scientist-first-step.html#cb45-5" tabindex="-1"></a>    <span class="fu">scale_fill_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">&quot;lightpink&quot;</span>, <span class="st">&quot;lightblue&quot;</span>))</span></code></pre></div>
-<p><img src="figs/data-scientist-first-step-unnamed-chunk-27-1.png" alt="" width="672" /></p>
+<p><img src="figs/data-scientist-first-step-unnamed-chunk-28-1.png" alt="" width="672" /></p>
 <p>Or alternatively, we can create the mean and confidence interval plots for winner’s age distribution for each gender.</p>
 <div class="sourceCode" id="cb46"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb46-1"><a href="data-scientist-first-step.html#cb46-1" tabindex="-1"></a><span class="do">## Mean and CI Plot you have to have this for `stat_summary()` require(Hmisc)</span></span>
 <span id="cb46-2"><a href="data-scientist-first-step.html#cb46-2" tabindex="-1"></a>nobel_winners <span class="sc">%&gt;%</span></span>
@@ -1101,7 +1095,7 @@ se         0.41820389</code></pre>
 <span id="cb46-4"><a href="data-scientist-first-step.html#cb46-4" tabindex="-1"></a>    <span class="fu">ggplot</span>(<span class="fu">aes</span>(Sex, Prize_Age, <span class="at">color =</span> Sex)) <span class="sc">+</span> <span class="fu">stat_summary</span>(<span class="at">fun =</span> mean, <span class="at">geom =</span> <span class="st">&quot;point&quot;</span>,</span>
 <span id="cb46-5"><a href="data-scientist-first-step.html#cb46-5" tabindex="-1"></a>    <span class="at">size =</span> <span class="dv">2</span>) <span class="sc">+</span> <span class="fu">stat_summary</span>(<span class="at">fun.data =</span> <span class="cf">function</span>(x) <span class="fu">mean_se</span>(x, <span class="at">mult =</span> <span class="fl">1.96</span>), <span class="at">geom =</span> <span class="st">&quot;errorbar&quot;</span>,</span>
 <span id="cb46-6"><a href="data-scientist-first-step.html#cb46-6" tabindex="-1"></a>    <span class="at">width =</span> <span class="fl">0.1</span>)</span></code></pre></div>
-<p><img src="figs/data-scientist-first-step-unnamed-chunk-28-1.png" alt="" width="672" /></p>
+<p><img src="figs/data-scientist-first-step-unnamed-chunk-29-1.png" alt="" width="672" /></p>
 <p>We can create an informative graph showing not only the mean ages of male and female winners, but also their respective minimum and maximum ages.</p>
 <div class="sourceCode" id="cb47"><pre class="sourceCode r Rchunk"><code class="sourceCode r"><span id="cb47-1"><a href="data-scientist-first-step.html#cb47-1" tabindex="-1"></a><span class="do">## Barplot</span></span>
 <span id="cb47-2"><a href="data-scientist-first-step.html#cb47-2" tabindex="-1"></a>sum_sex_age <span class="sc">%&gt;%</span></span>
@@ -1110,7 +1104,7 @@ se         0.41820389</code></pre>
 <span id="cb47-5"><a href="data-scientist-first-step.html#cb47-5" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">Prize_Age =</span> <span class="fu">str_replace_all</span>(Prize_Age, <span class="st">&quot;_prize_age$&quot;</span>, <span class="st">&quot;&quot;</span>)) <span class="sc">%&gt;%</span></span>
 <span id="cb47-6"><a href="data-scientist-first-step.html#cb47-6" tabindex="-1"></a>    <span class="fu">ggplot</span>(<span class="fu">aes</span>(Sex, Age, <span class="at">fill =</span> Prize_Age)) <span class="sc">+</span> <span class="fu">geom_bar</span>(<span class="at">stat =</span> <span class="st">&quot;identity&quot;</span>, <span class="at">width =</span> <span class="fl">0.8</span>,</span>
 <span id="cb47-7"><a href="data-scientist-first-step.html#cb47-7" tabindex="-1"></a>    <span class="at">color =</span> <span class="st">&quot;white&quot;</span>, <span class="at">position =</span> <span class="fu">position_dodge</span>(<span class="fl">0.8</span>))</span></code></pre></div>
-<p><img src="figs/data-scientist-first-step-unnamed-chunk-29-1.png" alt="" width="672" /></p>
+<p><img src="figs/data-scientist-first-step-unnamed-chunk-30-1.png" alt="" width="672" /></p>
 </div>
 <div id="state-distribution" class="section level3 hasAnchor" number="12.6.6">
 <h3><span class="header-section-number">12.6.6</span> State Distribution<a href="data-scientist-first-step.html#state-distribution" class="anchor-section" aria-label="Anchor link to header"></a></h3>
@@ -1147,7 +1141,7 @@ se         0.41820389</code></pre>
 <span id="cb50-2"><a href="data-scientist-first-step.html#cb50-2" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">Birth_State =</span> <span class="fu">fct_reorder</span>(<span class="fu">str_to_upper</span>(Birth_State), N)) <span class="sc">%&gt;%</span></span>
 <span id="cb50-3"><a href="data-scientist-first-step.html#cb50-3" tabindex="-1"></a>    <span class="fu">ggplot</span>(<span class="fu">aes</span>(Birth_State, N, <span class="at">fill =</span> N)) <span class="sc">+</span> <span class="fu">geom_col</span>() <span class="sc">+</span> <span class="fu">coord_flip</span>() <span class="sc">+</span> <span class="fu">scale_fill_viridis_c</span>(<span class="at">guide =</span> F) <span class="sc">+</span></span>
 <span id="cb50-4"><a href="data-scientist-first-step.html#cb50-4" tabindex="-1"></a>    <span class="fu">labs</span>(<span class="at">y =</span> <span class="st">&quot;Number of Winners&quot;</span>, <span class="at">x =</span> <span class="st">&quot;Winner Birth States&quot;</span>)</span></code></pre></div>
-<p><img src="figs/data-scientist-first-step-unnamed-chunk-32-1.png" alt="" width="100%" /></p>
+<p><img src="figs/data-scientist-first-step-unnamed-chunk-33-1.png" alt="" width="100%" /></p>
 <div class="try">
 <p>In the above bar plot, we can see that there is one false positive (e.g., <code>JAMAICA PLAIN, MA (BOSTON)</code>) in the matches of the regular expression. How can we adjust the regular expression to fix this issue?</p>
 <div data-pagedtable="false">
@@ -1155,7 +1149,7 @@ se         0.41820389</code></pre>
 {"columns":[{"label":["Birth_State"],"name":[1],"type":["chr"],"align":["left"]},{"label":["N"],"name":[2],"type":["int"],"align":["right"]}],"data":[{"1":"ny","2":"64"},{"1":"il","2":"25"},{"1":"ma","2":"22"},{"1":"ca","2":"16"},{"1":"pa","2":"14"},{"1":"ct","2":"8"},{"1":"in","2":"8"},{"1":"oh","2":"8"},{"1":"wi","2":"8"},{"1":"dc","2":"7"},{"1":"mi","2":"7"},{"1":"mn","2":"6"},{"1":"nj","2":"5"},{"1":"wa","2":"5"},{"1":"ia","2":"4"},{"1":"mo","2":"4"},{"1":"or","2":"4"},{"1":"tx","2":"4"},{"1":"co","2":"3"},{"1":"ky","2":"3"},{"1":"ne","2":"3"},{"1":"sc","2":"3"},{"1":"ga","2":"2"},{"1":"ks","2":"2"},{"1":"md","2":"2"},{"1":"nc","2":"2"},{"1":"sd","2":"2"},{"1":"tn","2":"2"},{"1":"va","2":"2"},{"1":"vt","2":"2"},{"1":"wv","2":"2"},{"1":"al","2":"1"},{"1":"de","2":"1"},{"1":"fl","2":"1"},{"1":"hi","2":"1"},{"1":"id","2":"1"},{"1":"ms","2":"1"},{"1":"mt","2":"1"},{"1":"nh","2":"1"},{"1":"nm","2":"1"},{"1":"ut","2":"1"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
   </script>
 </div>
-<p><img src="figs/data-scientist-first-step-unnamed-chunk-33-1.png" alt="" width="100%" /></p>
+<p><img src="figs/data-scientist-first-step-unnamed-chunk-34-1.png" alt="" width="100%" /></p>
 </div>
 <div class="info">
 <p>In the <code>demo-data/US-states-csv</code>, you can find a csv with the mapping between states abbreviations and their full names. We can include the full names of states in the above result by adding another column.</p>
@@ -1182,7 +1176,7 @@ se         0.41820389</code></pre>
 </div>
 <div class="exercise">
 <p><span id="exr:unlabeled-div-2" class="exercise"><strong>Exercise 12.2  </strong></span>Please create a map of the United States that shows the number of laureates in each state, with states colored according to their respective number of laureates.</p>
-<p><img src="figs/data-scientist-first-step-unnamed-chunk-37-1.png" alt="" width="960" /></p>
+<p><img src="figs/data-scientist-first-step-unnamed-chunk-38-1.png" alt="" width="960" /></p>
 </div>
 </div>
 </div>
@@ -1208,7 +1202,7 @@ Also, please show the number of males and females as well as the proportions for
 </div>
 <div class="exercise">
 <p><span id="exr:unlabeled-div-5" class="exercise"><strong>Exercise 12.5  </strong></span>Create a line plot that illustrates the average ages of prize winners for different categories over different decades.</p>
-<p><img src="figs/data-scientist-first-step-unnamed-chunk-40-1.png" alt="" width="672" /></p>
+<p><img src="figs/data-scientist-first-step-unnamed-chunk-41-1.png" alt="" width="672" /></p>
 </div>
 <!-- 這些大神都是哪個年代的人？ -->
 <!-- 性別比例 -->
