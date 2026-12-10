@@ -420,3 +420,10 @@ exr:unnamed-chunk-42
 exr:unnamed-chunk-44
 exr:unnamed-chunk-46
 lexical-dispersion-plot
+document-classificationclustering
+exr:unnamed-chunk-10
+exr:unnamed-chunk-18
+exr:unnamed-chunk-36
+exr:unnamed-chunk-48
+building-a-corpus-object
+document-variables-docvars
